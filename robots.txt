@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/sitemap.xml
