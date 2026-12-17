@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9fc">
+  <meta name="description" content="Subrata Sarker is an early-career graphic designer exploring print, website creation, and app building with Google AI Studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Subrata Sarker — Graphic Designer">
+  <meta property="og:description" content="Visual design, print practice, and app building by Subrata Sarker.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <title>Subrata Sarker — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,20,1;9..144,500,20,1;9..144,600,20,1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f9fc;
+      --paper-deep: #eaf1f6;
+      --ink: #172b3b;
+      --ink-soft: #365064;
+      --muted: #63798b;
+      --line: rgba(23, 43, 59, .14);
+      --accent: #0f766e;
+      --accent-hover: #0b625c;
+      --accent-ink: #ffffff;
+      --accent-on-dark: #8bd1c5;
+      --accent-on-dark-rgb: 139, 209, 197;
+      --card: #ffffff;
+      --display: "Fraunces", Georgia, serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --wrap: 1240px;
+      --gutter: clamp(1.25rem, 5.6vw, 5.5rem);
+      --ease: cubic-bezier(.2,.75,.25,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background .35s ease, color .35s ease;
+    }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #181b17;
+      --paper-deep: #22261f;
+      --ink: #f3f0e8;
+      --ink-soft: #d2d3ca;
+      --muted: #a0a397;
+      --line: rgba(243, 240, 232, .18);
+      --accent: #d8ff59;
+      --accent-hover: #c9f040;
+      --accent-ink: #171a16;
+      --accent-on-dark: #d8ff59;
+      --accent-on-dark-rgb: 216, 255, 89;
+      --card: #22261f;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    ::selection { color: var(--accent-ink); background: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip-link {
+      position: fixed; z-index: 99; top: .75rem; left: .75rem;
+      padding: .7rem 1rem; color: var(--accent-ink); background: var(--accent);
+      transform: translateY(-160%); transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+        .wrap { width: min(var(--wrap), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+    .hero-inner > *, .about-grid > *, .section-heading > *, .contact-grid > *, .work-grid > * { min-width: 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      margin: 0; color: var(--muted); font-size: .7rem; font-weight: 700;
+      letter-spacing: .16em; line-height: 1.3; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); }
+    .section { padding-block: clamp(5rem, 10vw, 9rem); }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between; gap: 2rem;
+      margin-bottom: clamp(2.5rem, 6vw, 4.8rem);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 {
+      margin-bottom: 0; font-family: var(--display); font-size: clamp(2.7rem, 6.5vw, 5.8rem);
+      font-weight: 400; letter-spacing: -.035em; line-height: 1.04;
+    }
+    .section-heading > p { max-width: 24rem; margin: 0 0 .25rem; color: var(--muted); font-size: .95rem; }
+    .button {
+      display: inline-flex; min-height: 3.5rem; align-items: center; justify-content: center; gap: 1.1rem;
+      padding: .85rem 1.25rem; border: 1px solid transparent; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .82rem;
+      text-decoration: none; transition: transform .25s var(--ease), background .25s ease, color .25s ease;
+    }
+    .button:hover { transform: translateY(-3px); background: var(--accent-hover); }
+    .button .arrow { font-size: 1.12rem; transition: transform .25s var(--ease); }
+    .button:hover .arrow { transform: translate(3px,-2px); }
+    .button--outline { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button--outline:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+    /* Header */
+    .site-header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; color: #f3f0e8; }
+    .nav { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 5.5rem; border-bottom: 1px solid rgba(243,240,232,.16); }
+    .wordmark { display: inline-flex; align-items: center; gap: .7rem; color: inherit; font-size: .82rem; font-weight: 700; letter-spacing: -.025em; text-decoration: none; }
+    .wordmark-mark { display: grid; width: 2rem; aspect-ratio: 1; place-items: center; border: 1px solid rgba(243,240,232,.4); border-radius: 50%; font-family: var(--display); font-size: 1rem; font-weight: 500; }
+    .nav-right { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
+    .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: rgba(243,240,232,.78); font-size: .75rem; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--accent-on-dark); }
+    .nav-links a[aria-current="location"] { color: var(--accent-on-dark); }
+    .menu-toggle { display: none; min-width: 2.75rem; min-height: 2.75rem; place-items: center; border: 1px solid rgba(243,240,232,.35); border-radius: 50%; background: transparent; color: #f3f0e8; cursor: pointer; font-size: 1.25rem; line-height: 1; }
+    .scroll-progress { position: fixed; z-index: 20; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+    .theme-toggle {
+      display: inline-flex; min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center;
+      border: 1px solid rgba(243,240,232,.35); border-radius: 50%; background: transparent; color: #f3f0e8;
+      cursor: pointer; transition: background .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { transform: rotate(-12deg); background: rgba(243,240,232,.1); }
+    .theme-toggle svg { width: 1rem; height: 1rem; }
+    .icon-moon { display: none; }
+    body[data-theme="dark"] .icon-sun { display: none; }
+    body[data-theme="dark"] .icon-moon { display: block; }
+
+    /* Hero */
+    .hero {
+      position: relative; display: flex; min-height: min(850px, 100vh); min-height: min(850px, 100svh);
+      align-items: center; overflow: hidden; background: #171a16; color: #f3f0e8;
+    }
+    .hero::before {
+      position: absolute; top: 9%; right: -12rem; width: min(70vw, 60rem); aspect-ratio: 1;
+      border: 1px solid rgba(243,240,232,.08); border-radius: 50%; content: "";
+      box-shadow: 0 0 0 5rem rgba(243,240,232,.018), 0 0 0 10rem rgba(243,240,232,.014);
+    }
+    .hero::after {
+      position: absolute; right: 3%; bottom: -18rem; width: 36rem; aspect-ratio: 1;
+      border: 1px solid rgba(var(--accent-on-dark-rgb), .12); border-radius: 50%; content: "";
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(16rem, .7fr); align-items: center; gap: 2rem; padding-top: 6rem; padding-bottom: 5rem; }
+    .hero-copy { max-width: 56rem; }
+    .hero .eyebrow { margin-bottom: clamp(1.8rem, 5vw, 3.25rem); color: rgba(243,240,232,.65); }
+    .hero h1 { max-width: 12ch; margin: 0; font-family: var(--display); font-size: clamp(4rem, 9.1vw, 8.8rem); font-weight: 400; letter-spacing: -.055em; line-height: .9; }
+    .hero h1 em { color: var(--accent-on-dark); font-weight: 400; }
+    .hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-top: clamp(2rem, 5vw, 3.7rem); }
+    .hero-lede { max-width: 27rem; margin: 0; color: rgba(243,240,232,.72); font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .hero .button--outline { border-color: rgba(243,240,232,.32); color: #f3f0e8; }
+    .hero .button--outline:hover { background: #f3f0e8; color: #171a16; }
+    .hero-art { position: relative; display: grid; min-height: 27rem; place-items: center; }
+    .hero-index { position: absolute; right: var(--gutter); bottom: 2.25rem; color: rgba(243,240,232,.48); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-solar { position: absolute; top: 50%; left: 50%; width: min(125%, 25rem); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+    .solar-ring { position: absolute; inset: 0; border: 1px solid rgba(243,240,232,.18); border-radius: 50%; animation: solar-rotate 38s linear infinite; }
+    .solar-ring--inner { inset: 13%; border-style: dashed; border-color: rgba(var(--accent-on-dark-rgb), .24); animation-direction: reverse; animation-duration: 29s; }
+    .solar-ring i { position: absolute; top: 15%; right: 17%; width: .52rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent-on-dark); box-shadow: 0 0 .9rem rgba(var(--accent-on-dark-rgb), .55); }
+    .solar-ring--inner i { top: auto; right: auto; bottom: 14%; left: 13%; width: .34rem; background: #f3f0e8; box-shadow: 0 0 .8rem rgba(243,240,232,.4); }
+    .solar-mark { position: absolute; top: 12%; right: 8%; color: var(--accent-on-dark); font-size: 1.7rem; animation: solar-pulse 5s ease-in-out infinite; }
+    @keyframes solar-rotate { to { transform: rotate(360deg); } }
+    @keyframes solar-pulse { 50% { opacity: .58; transform: scale(.82) rotate(25deg); } }
+    .hero-photo { position: relative; z-index: 1; width: min(100%, 18rem); aspect-ratio: .78; margin: 0; }
+    .hero-photo::before { position: absolute; z-index: 0; inset: -.75rem .65rem .8rem -.65rem; border: 1px solid rgba(243,240,232,.28); border-radius: 49% 49% .8rem .8rem; content: ""; }
+    .hero-photo-window { position: absolute; z-index: 1; inset: 0; overflow: hidden; border: 1px solid rgba(243,240,232,.35); border-radius: 49% 49% .8rem .8rem; background: radial-gradient(circle at 30% 24%, rgba(var(--accent-on-dark-rgb), .55), transparent 25%), linear-gradient(150deg, #a7bac0, #506b72 58%, #263940); }
+    .hero-photo-window.has-photo { background: #506b72; }
+    .hero-photo-window.has-photo::before { display: none; }
+    .hero-photo-window.has-photo::after { position: absolute; z-index: 1; inset: 0; display: block; background: linear-gradient(145deg, rgba(var(--accent-on-dark-rgb), .12), rgba(34,38,31,.18)); content: ""; mix-blend-mode: soft-light; pointer-events: none; }
+    .hero-photo-image { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: saturate(.82) contrast(1.04) brightness(.96); }
+    .hero-photo-window::before { position: absolute; top: 17%; left: 35%; width: 31%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, #c49b7e, #87634d); content: ""; }
+    .hero-photo-window::after { position: absolute; right: 14%; bottom: -8%; left: 14%; height: 57%; border-radius: 48% 48% 8% 8%; background: linear-gradient(145deg, #263b43, #17252d); content: ""; }
+    .hero-photo-placeholder { position: absolute; z-index: 1; right: .65rem; bottom: .7rem; left: .65rem; color: rgba(243,240,232,.88); font-size: .61rem; font-weight: 700; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+    .hero-photo-badge { position: absolute; z-index: 2; top: 12%; right: -2.4rem; display: grid; width: 5.7rem; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); text-align: center; transform: rotate(8deg); }
+    .hero-photo-badge span { font-size: .56rem; font-weight: 700; letter-spacing: .08em; line-height: 1.4; text-transform: uppercase; }
+    .hero-photo-caption { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-top: .8rem; color: rgba(243,240,232,.72); font-size: .64rem; }
+    .hero-photo-caption strong { color: #f3f0e8; font-size: .7rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.28fr); gap: clamp(3rem, 10vw, 9rem); align-items: center; }
+    .about-note { position: relative; display: flex; min-height: 31rem; flex-direction: column; justify-content: space-between; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid rgba(23,43,59,.12); background: #171a16; color: #f3f0e8; }
+    body[data-theme="dark"] .about-note { border-color: rgba(243,240,232,.12); background: #22261f; }
+    .about-note::after { position: absolute; right: -23%; bottom: -23%; width: 78%; aspect-ratio: 1; border: 1px solid rgba(var(--accent-on-dark-rgb), .34); border-radius: 50%; content: ""; box-shadow: 0 0 0 2rem rgba(var(--accent-on-dark-rgb), .035), 0 0 0 4rem rgba(var(--accent-on-dark-rgb), .025); }
+    .about-note-label, .about-note-foot { position: relative; z-index: 1; color: rgba(243,240,232,.62); font-size: .65rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .about-note-words { position: relative; z-index: 1; margin: 2rem 0; font-family: var(--display); font-size: clamp(2.25rem, 4vw, 4rem); letter-spacing: -.055em; line-height: .98; }
+    .about-note-words em { color: var(--accent-on-dark); font-weight: 400; }
+    .about-note-foot { display: flex; justify-content: space-between; gap: 1rem; color: rgba(243,240,232,.68); letter-spacing: .06em; }
+    .about-copy .eyebrow { margin-bottom: 2rem; }
+    .about-copy h2 { max-width: 11ch; margin-bottom: 2rem; font-size: clamp(2.7rem, 5.3vw, 5rem); }
+    .about-copy h2 em { color: var(--accent); font-weight: 400; }
+    .about-copy > p { max-width: 42rem; color: var(--muted); font-size: 1.04rem; }
+    .about-signoff { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+    .signoff-mark { display: grid; width: 3.3rem; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); font-size: 1.5rem; }
+    .about-signoff p { margin: 0; font-size: .78rem; font-weight: 700; }
+    .about-signoff small { display: block; margin-top: .15rem; color: var(--muted); font-size: .7rem; font-weight: 400; }
+
+    /* Capabilities */
+    .capabilities { background: var(--paper-deep); }
+    .capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .capability { min-height: 17rem; padding: 1.6rem clamp(1rem, 3vw, 2.5rem) 2rem 0; }
+    .capability + .capability { padding-left: clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--line); }
+    .capability-number { color: var(--muted); font-size: .7rem; }
+    .capability h3 { margin: 2.8rem 0 .8rem; font-family: var(--display); font-size: clamp(1.65rem, 3vw, 2.5rem); font-weight: 400; letter-spacing: -.045em; }
+    .capability p { max-width: 19rem; margin: 0; color: var(--muted); font-size: .87rem; }
+    .toolbelt { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 2rem; }
+    .toolbelt-label { margin-right: .45rem; color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .chip { display: inline-flex; align-items: center; min-height: 2rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-size: .72rem; }
+
+    /* Selected work */
+    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.6rem); }
+    .project-filters { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: -1.3rem 0 1.8rem; }
+    .filter-button { min-height: 2.75rem; padding: .55rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-size: .72rem; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .filter-button:hover { transform: translateY(-2px); border-color: var(--ink); color: var(--ink); }
+    .filter-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .filter-count { margin-left: auto; color: var(--muted); font-size: .68rem; }
+    .project-card[hidden] { display: none; }
+    .project-visual { position: relative; display: grid; min-height: clamp(17rem, 31vw, 24rem); overflow: hidden; place-items: center; isolation: isolate; }
+    .project-visual::before { position: absolute; z-index: -1; inset: 1rem; border: 1px solid rgba(23,43,59,.16); content: ""; transition: inset .45s var(--ease), transform .45s var(--ease); }
+    .project-card:hover .project-visual::before { inset: .55rem; transform: rotate(-1deg); }
+    .project-visual--logo { background: #dce9e7; }
+    .project-visual--menu { background: #e5e9f2; }
+    .project-visual--print { background: #d8e5ec; }
+    .project-visual--web { background: #e1e8df; }
+    .project-visual--calendar { background: #e9e5da; }
+    .project-visual--app { background: #d9e4ed; }
+    .art-slot { display: flex; width: min(76%, 21rem); min-height: 12rem; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; padding: 1.2rem; border: 1px dashed rgba(23,43,59,.38); background: rgba(255,255,255,.74); color: #172b3b; text-align: center; transition: transform .45s var(--ease), background .3s ease; }
+    .project-card:hover .art-slot { transform: translateY(-5px) rotate(1deg); background: rgba(255,255,255,.92); }
+    .art-slot-index { align-self: flex-start; color: rgba(23,43,59,.68); font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .art-slot-mark { display: grid; width: 3rem; aspect-ratio: 1; place-items: center; border: 1px solid rgba(23,43,59,.3); border-radius: 50%; font-family: var(--display); font-size: 1.7rem; }
+    .art-slot strong { font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 400; letter-spacing: -.035em; }
+    .art-slot small { color: rgba(23,43,59,.74); font-size: .64rem; }
+    .app-showcase { width: min(82%, 24rem); padding: 1rem; border: 1px solid rgba(243,240,232,.22); border-radius: .8rem; background: linear-gradient(145deg, #222a28, #171d1c); color: #f3f0e8; box-shadow: 0 1.2rem 3rem rgba(23,26,22,.22); transition: transform .45s var(--ease); }
+    .project-card:hover .app-showcase { transform: translateY(-6px) rotate(-1deg); }
+    .app-showcase-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(243,240,232,.14); color: rgba(243,240,232,.64); font-size: .5rem; letter-spacing: .08em; text-transform: uppercase; }
+    .app-showcase-top strong { color: #f3f0e8; font-size: .63rem; letter-spacing: 0; text-transform: none; }
+    .app-showcase-main { display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: .8rem; padding-block: 1rem; }
+    .app-heart { display: grid; width: 4.4rem; aspect-ratio: 1; place-items: center; border: 1px solid rgba(var(--accent-on-dark-rgb), .42); border-radius: 1rem; background: linear-gradient(145deg, rgba(var(--accent-on-dark-rgb), .18), rgba(var(--accent-on-dark-rgb), .04)); color: var(--accent-on-dark); }
+    .app-heart svg { width: 2.15rem; }
+    .app-showcase-title { margin: 0; font-family: var(--display); font-size: clamp(1.3rem, 2.5vw, 1.9rem); letter-spacing: -.05em; line-height: .95; }
+    .app-showcase-title em { color: var(--accent); font-weight: 400; }
+    .app-showcase-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .app-showcase-features span { padding: .55rem .4rem; border: 1px solid rgba(243,240,232,.13); border-radius: .45rem; background: rgba(243,240,232,.04); color: rgba(243,240,232,.78); font-size: .48rem; text-align: center; }
+    .project-meta { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.1rem .7rem; }
+    .project-meta h3 { margin: 0; font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 400; letter-spacing: -.045em; }
+    .project-kind { display: block; margin-top: .3rem; color: var(--muted); font-size: .72rem; }
+    .project-year { padding-top: .45rem; color: var(--muted); font-size: .72rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .85rem; }
+    .project-tags span { color: var(--muted); font-size: .67rem; }
+    .project-tags span + span::before { content: "·"; margin-right: .45rem; }
+    .project-summary { max-width: 42rem; margin: 0 0 .9rem; color: var(--muted); font-size: .84rem; }
+    .live-project-link { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1rem; padding-bottom: .2rem; border-bottom: 1px solid var(--accent); color: var(--ink); font-size: .76rem; font-weight: 700; text-decoration: none; transition: gap .2s ease; }
+    .live-project-link:hover { gap: .8rem; }
+    .project-details { border-top: 1px solid var(--line); }
+    .project-details summary { display: flex; align-items: center; justify-content: space-between; padding-block: .9rem; color: var(--ink); cursor: pointer; font-size: .75rem; font-weight: 700; list-style: none; }
+    .project-details summary::-webkit-details-marker { display: none; }
+    .project-details summary::after { content: "+"; font-size: 1.1rem; font-weight: 400; transition: transform .2s ease; }
+    .project-details[open] summary::after { transform: rotate(45deg); }
+    .case-note { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; padding: .25rem 0 1rem; color: var(--muted); font-size: .79rem; }
+    .case-note p { margin: 0; }
+    .case-note strong { display: block; margin-bottom: .25rem; color: var(--ink); font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Learning journey */
+    .learning-section { background: #171a16; color: #f3f0e8; }
+    .learning-section .eyebrow { color: rgba(243,240,232,.58); }
+    .learning-section h2 { max-width: 10ch; }
+    .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .learning-card { min-height: 14rem; padding: clamp(1.4rem, 3vw, 2.3rem); border: 1px solid rgba(243,240,232,.2); }
+    .learning-card-label { display: block; margin-bottom: 2rem; color: var(--accent-on-dark); font-size: .66rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .learning-card h3 { max-width: 18ch; margin-bottom: .65rem; font-family: var(--display); font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+    .learning-card p { max-width: 32rem; margin: 0; color: rgba(243,240,232,.65); font-size: .86rem; }
+    .practice-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .practice-list span { padding: .35rem .65rem; border: 1px solid rgba(243,240,232,.2); border-radius: 999px; color: rgba(243,240,232,.82); font-size: .68rem; }
+
+    /* Contact and footer */
+    .contact-grid { display: grid; grid-template-columns: 1fr .8fr; gap: clamp(3rem, 9vw, 8rem); }
+    .contact-title h2 { max-width: 9ch; margin: 1.7rem 0 1.2rem; }
+    .contact-title > p { max-width: 23rem; color: var(--muted); }
+    .contact-email { display: inline-block; max-width: 100%; margin-top: 1.8rem; font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.8rem); letter-spacing: -.03em; text-decoration-thickness: 1px; text-underline-offset: .35rem; overflow-wrap: anywhere; }
+    .contact-form { display: grid; gap: 1.1rem; align-content: center; }
+    .form-field { display: grid; gap: .35rem; }
+    .form-field label { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .form-field input, .form-field textarea { width: 100%; padding: .85rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); outline: none; resize: vertical; }
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+    .form-field textarea { min-height: 6rem; }
+    .contact-form .button { justify-self: start; margin-top: .4rem; }
+    .form-note { margin: -.35rem 0 0; color: var(--muted); font-size: .7rem; }
+    .social-label { margin: 1.8rem 0 .8rem; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .socials { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .socials a { display: grid; width: 2.85rem; min-height: 2.85rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); text-decoration: none; transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+    .socials a:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .socials svg { width: 1.1rem; height: 1.1rem; }
+    .socials svg text { fill: currentColor; font-family: Arial, sans-serif; }
+    .site-footer { padding-block: 1.3rem; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .68rem; }
+    .footer-inner p { margin: 0; }
+    .back-top { color: var(--ink); text-decoration: none; }
+    .back-top:hover { text-decoration: underline; text-underline-offset: .2rem; }
+
+    /* Reveal motion is optional: content remains visible if JavaScript is unavailable. */
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+    .js .reveal-delay-1 { transition-delay: .08s; }
+    .js .reveal-delay-2 { transition-delay: .16s; }
+    .js .reveal-delay-3 { transition-delay: .24s; }
+    @media (max-width: 1024px) {
+      :root { --gutter: clamp(1.4rem, 4vw, 3.25rem); }
+      .hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(15rem, .85fr); gap: 1.25rem; }
+      .hero h1 { font-size: clamp(4rem, 8vw, 6.8rem); }
+      .hero-art { min-height: 24rem; }
+      .about-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); }
+    }
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(13rem, .62fr); gap: 1rem; }
+      .hero h1 { font-size: clamp(3.7rem, 7.6vw, 5.8rem); }
+      .hero-art { min-height: 21rem; }
+      .hero-photo { width: min(100%, 15rem); }
+      .about-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem; }
+      .about-note { min-height: 24rem; }
+      .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .capability:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .capability:nth-child(even) { padding-left: clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--line); }
+      .capability:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .capability { min-height: 15rem; }
+    }
+    @media (max-width: 740px) {
+      :root { --gutter: clamp(1rem, 5vw, 1.5rem); }
+      .nav { min-height: 4.6rem; }
+      .nav-right { gap: .55rem; }
+      .menu-toggle { display: inline-grid; }
+      .nav-links { position: absolute; top: calc(100% + .55rem); right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: .55rem; border: 1px solid rgba(243,240,232,.18); border-radius: .8rem; background: #20231e; box-shadow: 0 1rem 2rem rgba(0,0,0,.24); }
+      .nav-links.is-open { display: flex; }
+      .nav-links li + li { border-top: 1px solid rgba(243,240,232,.1); }
+      .nav-links a { display: block; padding: .9rem .8rem; font-size: .85rem; }
+      .hero { min-height: 44rem; min-height: max(44rem, 100vh); min-height: max(44rem, 100svh); }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 6rem; padding-bottom: 4rem; }
+      .hero-copy { position: relative; z-index: 2; max-width: 44rem; }
+      .hero h1 { font-size: clamp(3.3rem, 9vw, 5.6rem); line-height: .94; }
+      .hero-bottom { display: block; }
+      .hero-art { position: absolute; z-index: 0; right: -.5rem; bottom: .5rem; min-height: 0; opacity: .16; pointer-events: none; }
+      .hero-photo { width: 8.5rem; }
+      .hero-photo-badge { display: none; }
+      .hero-solar { width: 14rem; }
+      .hero-index { display: none; }
+      .section-heading { display: block; margin-bottom: 2.5rem; }
+      .section-heading > p { margin-top: 1.1rem; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .about-note { width: min(100%, 32rem); min-height: 22rem; }
+      .project-filters { margin-top: -1rem; }
+      .filter-count { width: 100%; margin: .15rem 0 0 .2rem; }
+      .work-grid { grid-template-columns: minmax(0, 1fr); }
+      .project-visual { min-height: clamp(17rem, 60vw, 24rem); }
+      .learning-grid { grid-template-columns: minmax(0, 1fr); }
+      .learning-card { min-height: 0; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    }
+    @media (max-width: 540px) {
+      .section { padding-block: clamp(4rem, 12vw, 5rem); }
+      .section-heading { margin-bottom: 2rem; }
+      .hero { min-height: 43rem; min-height: max(43rem, 100vh); min-height: max(43rem, 100svh); }
+      .hero-inner { padding-top: 5.5rem; padding-bottom: 3.5rem; }
+      .hero h1 { font-size: clamp(3.1rem, 10.8vw, 4.4rem); }
+      .hero-art { right: -1.4rem; opacity: .12; }
+      .capability-grid { grid-template-columns: minmax(0, 1fr); }
+      .capability, .capability + .capability, .capability:nth-child(n) { min-height: 0; padding: 1.4rem 0 1.6rem; border-left: 0; }
+      .capability + .capability { border-top: 1px solid var(--line); }
+      .capability:first-child { border-top: 0; }
+      .capability h3 { margin-top: 1.2rem; }
+      .project-visual { min-height: clamp(17rem, 72vw, 22rem); }
+    }
+    @media (max-width: 380px) {
+      .hero { min-height: 42rem; min-height: max(42rem, 100vh); min-height: max(42rem, 100svh); }
+      .hero h1 { font-size: clamp(3rem, 12vw, 3.5rem); }
+      .hero-actions { align-items: flex-start; flex-direction: column; }
+      .hero-art { right: -2.4rem; bottom: .4rem; }
+      .hero-photo { width: 8rem; }
+      .case-note { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="Subrata Sarker, home"><span class="wordmark-mark" aria-hidden="true">S</span><span>Subrata Sarker</span></a>
+      <div class="nav-right">
+        <ul class="nav-links" id="primary-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">What I do</a></li>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-links"><span class="menu-glyph" aria-hidden="true">☰</span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="icon-sun"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><path class="icon-moon" d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Graphic design · Print · Web &amp; apps</p>
+          <h1 id="hero-title">Good ideas deserve a clear <em>look.</em></h1>
+          <div class="hero-bottom">
+            <div>
+              <p class="hero-lede">I’m Subrata Sarker, an early-career graphic designer exploring visual identity, print design, and app creation.</p>
+              <div class="hero-actions">
+                <a class="button" href="#work">Explore selected work <span class="arrow" aria-hidden="true">↘</span></a>
+                <a class="button button--outline" href="#contact">Start a conversation</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-solar" aria-hidden="true"><span class="solar-ring"><i></i></span><span class="solar-ring solar-ring--inner"><i></i></span><span class="solar-mark">✳</span></div>
+          <figure class="hero-photo">
+            <div class="hero-photo-window has-photo">
+              <img class="hero-photo-image" src="assets/subrata-sarker.jpg" alt="Portrait of Subrata Sarker" fetchpriority="high">
+            </div>
+            <div class="hero-photo-badge" aria-hidden="true"><span>Curious<br>by default<br>✳</span></div>
+            <figcaption class="hero-photo-caption"><strong>Subrata Sarker</strong><span>Independent practice</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <span class="hero-index" aria-hidden="true">Independent practice · 01 / 04</span>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-note reveal" aria-label="Working principle">
+          <span class="about-note-label">A simple working principle</span>
+          <p class="about-note-words">Listen closely.<br><em>Make it clear.</em><br>Sweat the details.</p>
+          <div class="about-note-foot"><span>01 — 03</span><span>Good work feels considered ↗</span></div>
+        </div>
+        <div class="about-copy reveal reveal-delay-1">
+          <p class="eyebrow">A little about me</p>
+          <h2 id="about-title">Clarity is a kind of <em>care.</em></h2>
+          <p>I recently completed a three-month course at E Learning and Earning Limited, covering marketing, design, and website creation.</p>
+          <p>I built a foundation in Adobe Illustrator by practicing logos, menus, desk calendars, ID cards, visiting cards, and other basic layouts. I’ve also created an app with Google AI Studio’s Build mode, and I’m building my skills one project at a time.</p>
+          <div class="about-signoff"><span class="signoff-mark" aria-hidden="true">S.</span><p>Thoughtful by design.<small>Independent creative practice</small></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section capabilities" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">From first thought to final detail</p><h2 id="services-title">What I bring<br>to the table.</h2></div>
+          <p>My starting point is visual communication: understand the purpose, make the message clear, and give every piece a thoughtful finish.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability reveal"><span class="capability-number">01 / IDENTITY</span><h3>Logo design.</h3><p>Explore simple marks and visual details that help a name feel recognizable.</p></article>
+          <article class="capability reveal reveal-delay-1"><span class="capability-number">02 / PRINT</span><h3>Print &amp; layout.</h3><p>Practice menus, visiting cards, ID cards, desk calendars, and clear information layouts.</p></article>
+          <article class="capability reveal reveal-delay-2"><span class="capability-number">03 / DIGITAL</span><h3>Website &amp; app creation.</h3><p>Studied website creation and built an app with Google AI Studio Build mode.</p></article>
+        </div>
+        <div class="toolbelt reveal">
+          <span class="toolbelt-label">Working toolkit</span>
+          <span class="chip">Adobe Illustrator</span><span class="chip">Logo design</span><span class="chip">Print layout</span><span class="chip">Marketing basics</span><span class="chip">Website creation</span><span class="chip">Google AI Studio · Build mode</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Work &amp; practice</p><h2 id="work-title">Ideas, put<br>into practice.</h2></div>
+        <p>Course design exercises and an app built with Google AI Studio. Add your finished artwork and app details to complete the case studies.</p>
+      </div>
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All practice</button>
+        <button class="filter-button" type="button" data-filter="design" aria-pressed="false">Graphic design</button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-button" type="button" data-filter="app" aria-pressed="false">App</button>
+        <span class="filter-count" id="filter-count" aria-live="polite">06 projects</span>
+      </div>
+      <div class="work-grid">
+        <article class="project-card reveal" data-category="design">
+          <div class="project-visual project-visual--logo" role="img" aria-label="Artwork placeholder for Subrata’s logo design practice">
+            <div class="art-slot"><span class="art-slot-index">01 / Illustrator practice</span><span class="art-slot-mark" aria-hidden="true">+</span><strong>Add your logo artwork</strong><small>Replace this slot with your finished design</small></div>
+          </div>
+          <div class="project-meta"><div><h3>Logo design</h3><span class="project-kind">Adobe Illustrator · Course practice</span></div><span class="project-year">01 / 06</span></div>
+          <div class="project-tags"><span>Logo design</span><span>Visual identity</span><span>Illustrator</span></div>
+          <details class="project-details"><summary>What to include</summary><div class="case-note"><p><strong>Brief</strong>Add the exercise prompt or the goal behind your logo.</p><p><strong>Process</strong>Show your sketches, chosen direction, and final logo export.</p></div></details>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1" data-category="design">
+          <div class="project-visual project-visual--menu" role="img" aria-label="Artwork placeholder for Subrata’s menu design practice">
+            <div class="art-slot"><span class="art-slot-index">02 / Illustrator practice</span><span class="art-slot-mark" aria-hidden="true">+</span><strong>Add your menu design</strong><small>Replace this slot with your finished design</small></div>
+          </div>
+          <div class="project-meta"><div><h3>Menu layout</h3><span class="project-kind">Adobe Illustrator · Course practice</span></div><span class="project-year">02 / 06</span></div>
+          <div class="project-tags"><span>Menu design</span><span>Typography</span><span>Print layout</span></div>
+          <details class="project-details"><summary>What to include</summary><div class="case-note"><p><strong>Brief</strong>Describe the audience and information the menu needed to present.</p><p><strong>Process</strong>Add the final menu and a short note about your layout choices.</p></div></details>
+        </article>
+
+        <article class="project-card reveal" data-category="design">
+          <div class="project-visual project-visual--print" role="img" aria-label="Artwork placeholder for Subrata’s visiting card, ID card, and desk calendar practice">
+            <div class="art-slot"><span class="art-slot-index">03 / Illustrator practice</span><span class="art-slot-mark" aria-hidden="true">+</span><strong>Add your print designs</strong><small>Visiting cards · ID cards</small></div>
+          </div>
+          <div class="project-meta"><div><h3>Print essentials</h3><span class="project-kind">Adobe Illustrator · Course practice</span></div><span class="project-year">03 / 06</span></div>
+          <div class="project-tags"><span>Visiting cards</span><span>ID cards</span><span>Print layout</span></div>
+          <details class="project-details"><summary>What to include</summary><div class="case-note"><p><strong>Brief</strong>Choose one print piece and explain what information it needs to carry.</p><p><strong>Process</strong>Show the design at real size and in a clear, readable close-up.</p></div></details>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1" data-category="design">
+          <div class="project-visual project-visual--calendar" role="img" aria-label="Artwork placeholder for Subrata’s desk calendar design practice">
+            <div class="art-slot"><span class="art-slot-index">04 / Illustrator practice</span><span class="art-slot-mark" aria-hidden="true">+</span><strong>Add your calendar design</strong><small>Replace with your finished layout</small></div>
+          </div>
+          <div class="project-meta"><div><h3>Desk calendar</h3><span class="project-kind">Adobe Illustrator · Course practice</span></div><span class="project-year">04 / 06</span></div>
+          <div class="project-tags"><span>Calendar layout</span><span>Typography</span><span>Illustrator</span></div>
+          <details class="project-details"><summary>What to include</summary><div class="case-note"><p><strong>Brief</strong>Describe the calendar theme and the information each page should carry.</p><p><strong>Process</strong>Show a few spreads and the final print-ready layout.</p></div></details>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1" data-category="web">
+          <div class="project-visual project-visual--web" role="img" aria-label="Artwork placeholder for Subrata’s website creation practice">
+            <div class="art-slot"><span class="art-slot-index">04 / Website practice</span><span class="art-slot-mark" aria-hidden="true">+</span><strong>Add a website screenshot</strong><small>Replace this slot with your own page</small></div>
+          </div>
+          <div class="project-meta"><div><h3>Website creation</h3><span class="project-kind">Course practice · Website creation</span></div><span class="project-year">05 / 06</span></div>
+          <div class="project-tags"><span>Page layout</span><span>Visual hierarchy</span><span>Web</span></div>
+          <details class="project-details"><summary>What to include</summary><div class="case-note"><p><strong>Brief</strong>Say what the page is for and who it is meant to help.</p><p><strong>Process</strong>Add a screenshot and name the website tools you actually used.</p></div></details>
+        </article>
+
+        <article class="project-card reveal" data-category="app">
+          <div class="project-visual project-visual--app" role="img" aria-label="Stylized preview of Bio3D Admission, with offline Bengali biology study tools">
+            <div class="app-showcase">
+              <div class="app-showcase-top"><strong>Bio3D Admission</strong><span>বাংলা · Offline</span></div>
+              <div class="app-showcase-main"><span class="app-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.3-8.8 11.3S3.2 14 3.2 8.8a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 12h3l1.5-3.2 2.2 6 1.7-3.4H19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="app-showcase-title">HSC Biology<br><em>Study lab.</em></p></div>
+              <div class="app-showcase-features"><span>3D Heart</span><span>Trap MCQ</span><span>Smart revision</span></div>
+            </div>
+          </div>
+          <div class="project-meta"><div><h3>Bio3D Admission</h3><span class="project-kind">Bengali-first Biology study PWA · Google AI Studio Build mode</span></div><span class="project-year">06 / 06</span></div>
+          <p class="project-summary">An offline-first study app for Bangladeshi HSC Biology and medical/dental admission candidates.</p>
+          <div class="project-tags"><span>Interactive 3D heart</span><span>Trap-analysis MCQ</span><span>Spaced revision</span></div>
+          <a class="live-project-link" href="https://bio3-d-admission-beige.vercel.app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open live app <span aria-hidden="true">↗</span></a>
+          <details class="project-details"><summary>Explore the feature set</summary><div class="case-note"><p><strong>Study tools</strong>3D heart model with bilingual study cards, Bengali mnemonics, step-by-step blood flow, and a location quiz.</p><p><strong>Exam prep</strong>Admission Trap MCQs with negative marking and analysis, a 1-3-7-14 revision queue, and a textbook-verified offline tutor.</p></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section learning-section" aria-labelledby="learning-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">Where it started</p><h2 id="learning-title">Learning by<br>making.</h2></div>
+          <p>A first structured step, followed by lots of practice and a growing interest in visual communication.</p>
+        </div>
+        <div class="learning-grid">
+          <article class="learning-card reveal"><span class="learning-card-label">Three-month course</span><h3>E Learning and Earning Limited</h3><p>Studied marketing, design, and website creation as a foundation for creative work.</p></article>
+          <article class="learning-card reveal reveal-delay-1"><span class="learning-card-label">Hands-on practice</span><h3>Adobe Illustrator</h3><p>Explored foundational identity and print design through practical exercises.</p><div class="practice-list"><span>Logos</span><span>Menus</span><span>Desk calendars</span><span>ID cards</span><span>Visiting cards</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <div class="contact-title reveal">
+          <p class="eyebrow">Have a design in mind?</p>
+          <h2 id="contact-title">Let’s talk <em>ideas.</em></h2>
+          <p>For a logo, print design, or a simple website, send a note and tell me what you’re working on.</p>
+          <a class="contact-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sarkersubrata063%40gmail.com" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Email Subrata Sarker in Gmail">sarkersubrata063@gmail.com ↗</a>
+          <p class="social-label">Find me online</p>
+          <!-- Replace each your-username URL with the matching profile URL before publishing. -->
+          <nav class="socials" aria-label="Social profiles">
+            <a href="https://www.linkedin.com/in/your-username/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="LinkedIn profile" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.2 3.8a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.5 9.4h3.4v11.1H3.5zM9 9.4h3.3v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.2v6.2h-3.4V15c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9z"/></svg></a>
+            <a href="https://www.behance.net/your-username" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Behance profile" title="Behance"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><text x="3" y="18" font-size="15" font-weight="800">Be</text><path d="M15 5h6v1.7h-6z" fill="currentColor"/></svg></a>
+            <a href="https://www.instagram.com/your-username/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Instagram profile" title="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.3" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.8" r="1" fill="currentColor"/></svg></a>
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="GitHub profile" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-.75-3.76-.75-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.73 10.73 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.61 1.53.22 2.67.11 2.95.72.78 1.15 1.78 1.15 3.01 0 4.29-2.62 5.23-5.11 5.5.4.34.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+            <a href="https://www.facebook.com/your-username/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Facebook profile" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.3 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.3v3.2H10V21z"/></svg></a>
+            <a href="https://x.com/your-username" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="X profile" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 3H21l-6.9 7.9L22.2 21h-6.3l-4.9-6.4L5.4 21H3.3l7.4-8.5L2.8 3h6.5l4.4 5.8L18.9 3Zm-1.1 16.2H19L7.2 4.7H5.9z"/></svg></a>
+            <a href="https://www.pinterest.com/your-username/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Pinterest profile" title="Pinterest"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><text x="8" y="18" font-size="16" font-weight="700">P</text></svg></a>
+          </nav>
+        </div>
+        <form class="contact-form reveal reveal-delay-1" id="contact-form" aria-describedby="form-note">
+          <div class="form-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required placeholder="How should I address you?"></div>
+          <div class="form-field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></div>
+          <div class="form-field"><label for="message">A little about the project</label><textarea id="message" name="message" minlength="12" maxlength="2000" required placeholder="What are you thinking about?"></textarea></div>
+          <button class="button" type="submit">Prepare an email <span class="arrow" aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-note">Your message opens as a Gmail draft. Review it there before sending.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap"><p>© <span id="year">2026</span> Subrata Sarker · Made with care.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <script>
+    // Theme toggle remembers the visitor's preference on this device.
+    const themeButton = document.querySelector('.theme-toggle');
+    // Storage can be unavailable in private or restricted browser modes.
+    let storedTheme = null;
+    try {
+      storedTheme = window.localStorage.getItem('subrata-theme');
+    } catch {
+      // The theme still works for this visit when persistence is unavailable.
+    }
+    if (storedTheme === 'dark') document.body.dataset.theme = 'dark';
+    function updateThemeButton() {
+      const dark = document.body.dataset.theme === 'dark';
+      themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    updateThemeButton();
+    themeButton.addEventListener('click', () => {
+      const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (next === 'light') delete document.body.dataset.theme;
+      else document.body.dataset.theme = next;
+      updateThemeButton();
+      try {
+        window.localStorage.setItem('subrata-theme', next);
+      } catch {
+        // Keep the selected theme for this visit even without storage access.
+      }
+    });
+
+    // Compact navigation remains available on small screens and closes after a selection.
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const menuGlyph = document.querySelector('.menu-glyph');
+    function setMenuOpen(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      menuGlyph.textContent = open ? '×' : '☰';
+      navLinks.classList.toggle('is-open', open);
+    }
+    menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    // Project filters update the cards and announce the visible count to assistive tech.
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const projectCards = document.querySelectorAll('.project-card');
+    const filterCount = document.querySelector('#filter-count');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        let visible = 0;
+        projectCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        filterCount.textContent = `${String(visible).padStart(2, '0')} ${visible === 1 ? 'project' : 'projects'}`;
+      });
+    });
+
+    // Highlight the section currently in view and keep a small reading-progress line in sync.
+    const sectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          sectionLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      document.querySelectorAll('#about, #services, #work, #contact').forEach(section => sectionObserver.observe(section));
+    }
+
+    const scrollProgress = document.querySelector('.scroll-progress');
+    let progressFrame = false;
+    function updateScrollProgress() {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = range > 0 ? window.scrollY / range : 0;
+      scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, amount))})`;
+      progressFrame = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (progressFrame) return;
+      progressFrame = true;
+      window.requestAnimationFrame(updateScrollProgress);
+    }, { passive: true });
+    updateScrollProgress();
+
+    // Reveal sections as they enter view; reduced-motion users see content immediately.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries, activeObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            activeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    // This static-file contact form composes a message instead of pretending to send it.
+    const contactAddress = 'sarkersubrata063@gmail.com';
+    document.querySelector('#contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const subject = `Portfolio enquiry from ${formData.get('name')}`;
+      const body = `Name: ${formData.get('name')}\nEmail: ${formData.get('email')}\n\n${formData.get('message')}`;
+      const gmailComposeUrl = new URL('https://mail.google.com/mail/');
+      gmailComposeUrl.searchParams.set('view', 'cm');
+      gmailComposeUrl.searchParams.set('fs', '1');
+      gmailComposeUrl.searchParams.set('to', contactAddress);
+      gmailComposeUrl.searchParams.set('su', subject);
+      gmailComposeUrl.searchParams.set('body', body);
+      window.location.assign(gmailComposeUrl.toString());
+    });
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
