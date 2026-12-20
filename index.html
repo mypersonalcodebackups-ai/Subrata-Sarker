@@ -380,8 +380,8 @@
       .hero-copy { position: relative; z-index: 2; max-width: 44rem; }
       .hero h1 { font-size: clamp(3.3rem, 9vw, 5.6rem); line-height: .94; }
       .hero-bottom { display: block; }
-      .hero-art { position: absolute; z-index: 0; right: -.5rem; bottom: .5rem; min-height: 0; opacity: .16; pointer-events: none; }
-      .hero-photo { width: 8.5rem; }
+      .hero-art { position: relative; z-index: 1; right: auto; bottom: auto; min-height: 0; margin-top: 2.25rem; opacity: 1; }
+      .hero-photo { width: min(72vw, 16rem); }
       .hero-photo-badge { display: none; }
       .hero-solar { width: 14rem; }
       .hero-index { display: none; }
@@ -403,7 +403,7 @@
       .hero { min-height: 43rem; min-height: max(43rem, 100vh); min-height: max(43rem, 100svh); }
       .hero-inner { padding-top: 5.5rem; padding-bottom: 3.5rem; }
       .hero h1 { font-size: clamp(3.1rem, 10.8vw, 4.4rem); }
-      .hero-art { right: -1.4rem; opacity: .12; }
+      .hero-art { right: auto; opacity: 1; }
       .capability-grid { grid-template-columns: minmax(0, 1fr); }
       .capability, .capability + .capability, .capability:nth-child(n) { min-height: 0; padding: 1.4rem 0 1.6rem; border-left: 0; }
       .capability + .capability { border-top: 1px solid var(--line); }
@@ -415,8 +415,8 @@
       .hero { min-height: 42rem; min-height: max(42rem, 100vh); min-height: max(42rem, 100svh); }
       .hero h1 { font-size: clamp(3rem, 12vw, 3.5rem); }
       .hero-actions { align-items: flex-start; flex-direction: column; }
-      .hero-art { right: -2.4rem; bottom: .4rem; }
-      .hero-photo { width: 8rem; }
+      .hero-art { right: auto; bottom: auto; }
+      .hero-photo { width: min(72vw, 15rem); }
       .case-note { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
