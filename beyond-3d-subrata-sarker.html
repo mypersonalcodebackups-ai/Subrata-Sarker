@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subrata Sarker — Graphic Designer in Bangladesh</title>
+    <meta
+      name="description"
+      content="SUBRATA — immersive scroll-based 3D portfolio experience for Subrata Sarker, an early-career Graphic Designer &amp; Digital Designer in Bangladesh."
+    />
+    <meta property="og:title" content="Subrata Sarker — Graphic Designer in Bangladesh" />
+    <meta
+      property="og:description"
+      content="Explore 7 scroll-driven abstract 3D worlds featuring brand identity, print design, AI product-ad video, offline-first PWA, and web creation by Subrata Sarker."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <link rel="canonical" href="https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050608;
+        --surface: rgba(7, 8, 12, 0.92);
+        --surface-soft: rgba(11, 13, 19, 0.88);
+        --text: #eef0f6;
+        --muted: #b0b6c6;
+        --hairline: rgba(228, 230, 238, 0.14);
+        --accent: #7e9df0;
+        --teal: #0f4c5c;
+        --amber: #f2a900;
+        --font-display: 'Manrope', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
+        --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        overflow-x: clip;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html[lang='bn'] body {
+        font-family: 'Noto Sans Bengali', 'Nirmala UI', var(--font-sans);
+        line-height: 1.72;
+        letter-spacing: normal;
+      }
+
+      html[lang='bn'] h1,
+      html[lang='bn'] h2,
+      html[lang='bn'] h3,
+      html[lang='bn'] .hero-title,
+      html[lang='bn'] .scene-title {
+        font-family: 'Noto Sans Bengali', 'Nirmala UI', var(--font-display);
+        letter-spacing: normal;
+        line-height: 1.28;
+      }
+
+      /* Background canvas & non-WebGL fallback */
+      #scene-canvas,
+      #webgl-fallback {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        display: block;
+      }
+
+      #webgl-fallback {
+        display: none;
+        background:
+          radial-gradient(circle at 52% 38%, rgba(126, 157, 240, 0.2), rgba(15, 76, 92, 0.16) 36%, rgba(5, 6, 8, 0.98) 72%),
+          linear-gradient(180deg, #07080c 0%, #050608 100%);
+      }
+
+      #webgl-fallback.visible {
+        display: block;
+      }
+
+      .canvas-vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background:
+          linear-gradient(180deg, rgba(5, 6, 8, 0.62) 0%, rgba(5, 6, 8, 0.08) 22%, rgba(5, 6, 8, 0.1) 68%, rgba(5, 6, 8, 0.72) 100%);
+      }
+
+      /* Top Navigation Bar (opaque dark surface, no backdrop-filter over WebGL) */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: rgba(5, 6, 8, 0.88);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      @media (min-width: 768px) {
+        .topbar {
+          padding: 14px 32px;
+        }
+      }
+
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .brand-mark {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        white-space: nowrap;
+      }
+
+      .brand-sub {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      @media (max-width: 520px) {
+        .brand-sub {
+          display: none;
+        }
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border: 1px solid var(--hairline);
+        background: rgba(14, 17, 24, 0.92);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        border-color: var(--accent);
+        background: rgba(24, 30, 44, 0.96);
+        outline: none;
+      }
+
+      .nav-link.primary {
+        border-color: rgba(126, 157, 240, 0.45);
+        background: rgba(20, 27, 45, 0.94);
+      }
+
+      /* Scroll track drives the continuous camera */
+      .scroll-track {
+        position: relative;
+        z-index: 10;
+        height: 920vh;
+        pointer-events: none;
+      }
+
+      /* Fixed Story Overlay Stage */
+      .story-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        padding: 68px 16px 74px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      @media (min-width: 768px) {
+        .story-stage {
+          padding: 78px 40px 84px;
+        }
+      }
+
+      .world-panel {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 72px;
+        max-width: 980px;
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+
+      @media (min-width: 768px) {
+        .world-panel {
+          left: 40px;
+          right: 40px;
+          bottom: 84px;
+        }
+      }
+
+      .world-panel.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        padding: 18px 20px;
+      }
+
+      @media (min-width: 768px) {
+        .card {
+          padding: 26px 30px;
+        }
+      }
+
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+
+      html[lang='bn'] .kicker {
+        font-family: 'Noto Sans Bengali', 'Nirmala UI', var(--font-sans);
+        letter-spacing: normal;
+        text-transform: none;
+        font-size: 12px;
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(28px, 6.2vw, 62px);
+        font-weight: 800;
+        line-height: 1.03;
+        letter-spacing: -0.025em;
+        margin: 0 0 10px;
+        color: #ffffff;
+      }
+
+      html[lang='bn'] .hero-title {
+        font-size: clamp(26px, 4.8vw, 48px);
+      }
+
+      .scene-title {
+        font-family: var(--font-display);
+        font-size: clamp(22px, 3.8vw, 40px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+        color: #ffffff;
+      }
+
+      html[lang='bn'] .scene-title {
+        font-size: clamp(21px, 3.2vw, 34px);
+      }
+
+      .lead {
+        margin: 0;
+        font-size: clamp(14px, 1.5vw, 16px);
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 68ch;
+      }
+
+      .identity-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--hairline);
+        font-size: 13px;
+      }
+
+      .identity-name {
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .scroll-cue {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      html[lang='bn'] .scroll-cue {
+        font-family: 'Noto Sans Bengali', 'Nirmala UI', var(--font-sans);
+        letter-spacing: normal;
+        text-transform: none;
+        font-size: 12px;
+      }
+
+      /* World 02 Portrait + Editorial bio */
+      .emergence-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+
+      @media (min-width: 720px) {
+        .emergence-grid {
+          grid-template-columns: 196px 1fr;
+          gap: 28px;
+        }
+      }
+
+      .portrait-frame {
+        background: #0a0c11;
+        border: 1px solid var(--hairline);
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 220px;
+      }
+
+      @media (min-width: 720px) {
+        .portrait-frame {
+          max-height: 270px;
+        }
+      }
+
+      .portrait-img {
+        width: 100%;
+        height: 100%;
+        max-height: 204px;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+      }
+
+      @media (min-width: 720px) {
+        .portrait-img {
+          max-height: 252px;
+        }
+      }
+
+      .meta-note {
+        margin-top: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #ced3e0;
+      }
+
+      /* World 03 / World 04 Index Lists */
+      .index-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+
+      .index-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tag-item {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: #cfd5e4;
+        padding: 4px 8px;
+        border: 1px solid var(--hairline);
+        background: rgba(15, 18, 26, 0.85);
+      }
+
+      .step-dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .step-btn {
+        cursor: pointer;
+        border: 1px solid var(--hairline);
+        background: rgba(14, 17, 25, 0.9);
+        color: var(--muted);
+        padding: 5px 9px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+      }
+
+      .step-btn.active {
+        border-color: var(--accent);
+        color: #ffffff;
+        background: rgba(31, 44, 72, 0.94);
+      }
+
+      /* World 05 Gallery Card */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+
+      @media (min-width: 760px) {
+        .gallery-grid {
+          grid-template-columns: 300px 1fr;
+          gap: 26px;
+        }
+      }
+
+      .artwork-frame {
+        background: #0d0f15;
+        border: 1px solid var(--hairline);
+        padding: 8px;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .artwork-frame svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .btn {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 1px solid var(--hairline);
+        background: rgba(18, 22, 32, 0.95);
+        color: #ffffff;
+        text-decoration: none;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.25);
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        border-color: var(--accent);
+        background: rgba(29, 37, 56, 0.98);
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+        outline: none;
+      }
+
+      .btn:active {
+        transform: translateY(0) scale(0.97);
+      }
+
+      .btn.accent {
+        border-color: rgba(126, 157, 240, 0.55);
+        background: rgba(30, 44, 76, 0.95);
+      }
+
+      .project-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      /* World 07 Contact Icons */
+      .social-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .social-tile {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 82px;
+        height: 68px;
+        border: 1px solid var(--hairline);
+        background: rgba(13, 16, 23, 0.94);
+        color: #eef0f6;
+        text-decoration: none;
+        font-size: 11px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .social-tile:hover,
+      .social-tile:focus-visible {
+        border-color: var(--accent);
+        background: rgba(24, 30, 44, 0.98);
+        transform: translateY(-2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+        outline: none;
+      }
+
+      .social-tile:active {
+        transform: translateY(0) scale(0.97);
+      }
+
+      .social-tile svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+
+      .social-tile span {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+
+      /* Bottom Navigation Dock (single-row, zero overflow on 390px) */
+      .dock {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 6px 8px;
+        background: rgba(5, 6, 8, 0.94);
+        border: 1px solid var(--hairline);
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+
+      @media (min-width: 768px) {
+        .dock {
+          bottom: 16px;
+          padding: 8px 12px;
+          gap: 10px;
+        }
+      }
+
+      .dock-worlds {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+
+      .dock-btn {
+        cursor: pointer;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        padding: 5px 7px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        white-space: nowrap;
+        transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+      }
+
+      .dock-btn:hover,
+      .dock-btn:focus-visible {
+        color: #ffffff;
+        border-color: var(--hairline);
+        outline: none;
+      }
+
+      .dock-btn.active {
+        color: #ffffff;
+        border-color: rgba(126, 157, 240, 0.55);
+        background: rgba(25, 34, 56, 0.95);
+      }
+
+      .dock-world-label {
+        display: none;
+        margin-left: 4px;
+        font-family: var(--font-sans);
+      }
+
+      @media (min-width: 960px) {
+        .dock-world-label {
+          display: inline;
+        }
+      }
+
+      .dock-controls {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 640px) {
+        .dock {
+          left: 6px;
+          right: 6px;
+          padding: 5px 6px;
+          gap: 4px;
+        }
+        .dock-worlds {
+          gap: 2px;
+        }
+        .dock-btn {
+          padding: 4px 5px;
+          font-size: 10px;
+        }
+        .dock-controls {
+          gap: 3px;
+        }
+        .lang-btn {
+          padding: 4px 6px;
+          font-size: 10px;
+        }
+        #hide-toggle {
+          display: none;
+        }
+      }
+
+      .lang-group {
+        display: inline-flex;
+        border: 1px solid var(--hairline);
+        background: rgba(14, 17, 24, 0.95);
+      }
+
+      .lang-btn {
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 5px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .lang-btn.active {
+        background: rgba(31, 44, 72, 0.96);
+        color: #ffffff;
+      }
+
+      .progress-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 40;
+        background: rgba(228, 230, 238, 0.08);
+        pointer-events: none;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+
+      /* Detail Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(3, 4, 7, 0.88);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 780px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: #0b0d13;
+        border: 1px solid var(--hairline);
+        padding: 22px;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .modal-art {
+        background: #07080c;
+        border: 1px solid var(--hairline);
+        padding: 10px;
+        aspect-ratio: 4 / 3;
+        max-height: 320px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .modal-art svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .modal-section {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .modal-section h4 {
+        margin: 0 0 6px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .modal-section p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.62;
+        color: #d6dae6;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      body.controls-hidden .world-panel.active {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .world-panel {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <canvas id="scene-canvas" aria-hidden="true"></canvas>
+    <div id="webgl-fallback" aria-hidden="true"></div>
+    <div class="canvas-vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" id="brand-home">
+        <span class="brand-mark">SUBRATA</span>
+        <span class="brand-sub">Subrata Sarker</span>
+      </a>
+      <div class="topbar-actions">
+        <a
+          class="nav-link"
+          id="back-portfolio-link"
+          href="https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
+        <button type="button" class="nav-link primary" id="contact-jump-btn"></button>
+      </div>
+    </header>
+
+    <div class="story-stage" id="top" role="main" aria-label="Scroll-driven 3D portfolio experience">
+      <!-- World 01: The Void -->
+      <section class="world-panel active" id="panel-0" aria-label="World 01: The Void">
+        <div class="card">
+          <p class="kicker" id="w1-kicker"></p>
+          <h1 class="hero-title" id="w1-title"></h1>
+          <p class="lead" id="w1-sub"></p>
+          <div class="identity-row">
+            <div>
+              <span class="identity-name">Subrata Sarker</span>
+              <span id="w1-role"></span>
+            </div>
+            <span class="scroll-cue" id="w1-scroll"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- World 02: The Emergence -->
+      <section class="world-panel" id="panel-1" aria-label="World 02: The Emergence">
+        <div class="card">
+          <div class="emergence-grid">
+            <div class="portrait-frame">
+              <!-- Note for GitHub Pages: keep this portrait file beside the HTML or update src to its relative path -->
+              <img
+                class="portrait-img"
+                src="/assets/aistudio/subrata-sarker-graphic-designe_5be9dbc0.jpg"
+                alt="Portrait of Subrata Sarker, Graphic Designer and Digital Designer from Bangladesh"
+                id="portrait-img"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <p class="kicker" id="w2-kicker"></p>
+              <h2 class="scene-title" id="w2-title"></h2>
+              <p class="lead" id="w2-lead"></p>
+              <p class="meta-note" id="w2-training"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- World 03: The Creative Dimension -->
+      <section class="world-panel" id="panel-2" aria-label="World 03: The Creative Dimension">
+        <div class="card">
+          <p class="kicker" id="w3-kicker"></p>
+          <div class="index-row">
+            <h2 class="scene-title" id="w3-title"></h2>
+            <span class="index-num" id="w3-index"></span>
+          </div>
+          <p class="lead" id="w3-summary"></p>
+          <ul class="tag-list" id="w3-tags"></ul>
+          <div class="step-dots" id="w3-selector" role="group" aria-label="Select discipline"></div>
+        </div>
+      </section>
+
+      <!-- World 04: The Experimental Lab -->
+      <section class="world-panel" id="panel-3" aria-label="World 04: The Experimental Lab">
+        <div class="card">
+          <p class="kicker" id="w4-kicker"></p>
+          <div class="index-row">
+            <h2 class="scene-title" id="w4-title"></h2>
+            <span class="index-num" id="w4-index"></span>
+          </div>
+          <p class="lead" id="w4-desc"></p>
+          <p class="meta-note" id="w4-focus"></p>
+          <div class="step-dots" id="w4-selector" role="group" aria-label="Select process stage"></div>
+        </div>
+      </section>
+
+      <!-- World 05: The Portfolio Gallery -->
+      <section class="world-panel" id="panel-4" aria-label="World 05: The Portfolio Gallery">
+        <div class="card">
+          <div class="gallery-grid">
+            <div class="artwork-frame" id="w5-art"></div>
+            <div>
+              <p class="kicker" id="w5-kicker"></p>
+              <div class="index-row">
+                <h2 class="scene-title" id="w5-title"></h2>
+                <span class="index-num" id="w5-index"></span>
+              </div>
+              <p class="meta-note" id="w5-meta"></p>
+              <p class="lead" id="w5-overview"></p>
+              <div class="action-row">
+                <button type="button" class="btn accent" id="w5-open-modal"></button>
+                <a
+                  class="btn"
+                  id="w5-live-link"
+                  href="https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hidden
+                ></a>
+              </div>
+              <div class="project-selector" id="w5-selector" role="group" aria-label="Select project"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- World 06: The Expansion -->
+      <section class="world-panel" id="panel-5" aria-label="World 06: The Expansion">
+        <div class="card">
+          <p class="kicker" id="w6-kicker"></p>
+          <h2 class="scene-title" id="w6-title"></h2>
+          <p class="lead" id="w6-lead"></p>
+        </div>
+      </section>
+
+      <!-- World 07: The Connection -->
+      <section class="world-panel" id="panel-6" aria-label="World 07: The Connection">
+        <div class="card">
+          <p class="kicker" id="w7-kicker"></p>
+          <h2 class="scene-title" id="w7-title"></h2>
+          <p class="lead" id="w7-lead"></p>
+          <div class="social-grid" id="w7-socials"></div>
+          <div class="action-row">
+            <button type="button" class="btn" id="copy-email-btn"></button>
+            <a
+              class="btn"
+              id="w7-main-link"
+              href="https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/"
+              target="_blank"
+              rel="noopener noreferrer"
+            ></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
+
+    <nav class="dock" aria-label="World and display controls">
+      <div class="dock-worlds" id="dock-worlds"></div>
+      <div class="dock-controls">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="lang-en" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="lang-bn" data-lang="bn">বাংলা</button>
+        </div>
+        <button type="button" class="dock-btn" id="motion-toggle" aria-pressed="false"></button>
+        <button type="button" class="dock-btn" id="hide-toggle" aria-pressed="false"></button>
+      </div>
+    </nav>
+
+    <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="modal-category"></p>
+            <h3 class="scene-title" id="modal-title"></h3>
+          </div>
+          <button type="button" class="btn" id="modal-close"></button>
+        </div>
+        <div class="modal-art" id="modal-art"></div>
+        <p class="lead" id="modal-overview"></p>
+        <div class="modal-section">
+          <h4 id="modal-objective-h"></h4>
+          <p id="modal-objective"></p>
+        </div>
+        <div class="modal-section">
+          <h4 id="modal-role-h"></h4>
+          <p id="modal-role"></p>
+        </div>
+        <div class="modal-section">
+          <h4 id="modal-tools-h"></h4>
+          <ul class="tag-list" id="modal-tools"></ul>
+        </div>
+        <div class="action-row">
+          <a
+            class="btn accent"
+            id="modal-live-link"
+            href="https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          ></a>
+          <button type="button" class="btn" id="modal-return"></button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script>
+      (function () {
+        'use strict';
+
+        const ALLOWED_LANGS = Object.freeze(['en', 'bn']);
+        const STORAGE_KEY = 'beyond_subrata_lang_v1';
+
+        const PROFILE = Object.freeze({
+          name: 'Subrata Sarker',
+          email: 'sarkersubrata063@gmail.com',
+          mainPortfolioUrl: 'https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/',
+          socials: Object.freeze([
+            Object.freeze({ label: 'Facebook', handle: 'facebook.com/shuvrooooooo', href: 'https://www.facebook.com/shuvrooooooo' }),
+            Object.freeze({ label: 'Instagram', handle: '@shuvro_oo_', href: 'https://www.instagram.com/shuvro_oo_/' }),
+            Object.freeze({ label: 'GitHub', handle: 'github.com/mypersonalcodebackups-ai', href: 'https://github.com/mypersonalcodebackups-ai' }),
+          ]),
+        });
+
+        const COPY = Object.freeze({
+          backMain: Object.freeze({ en: 'Main portfolio', bn: 'মূল পোর্টফোলিও' }),
+          contact: Object.freeze({ en: 'Contact', bn: 'যোগাযোগ' }),
+          w1Kicker: Object.freeze({ en: '01 · The Void', bn: '০১ · শূন্যতা' }),
+          w1Title: Object.freeze({ en: 'BEYOND THE ORDINARY.', bn: 'চেনা গণ্ডির বাইরে।' }),
+          w1Sub: Object.freeze({
+            en: 'Where clear graphic design, thoughtful digital craft, and quiet motion meet.',
+            bn: 'যেখানে পরিচ্ছন্ন গ্রাফিক ডিজাইন, যত্নশীল ডিজিটাল ভাবনা আর ছন্দময় গতি একসাথে কথা বলে।',
+          }),
+          w1Role: Object.freeze({
+            en: ' · Graphic Designer & Digital Designer, Bangladesh',
+            bn: ' · গ্রাফিক ও ডিজিটাল ডিজাইনার, বাংলাদেশ',
+          }),
+          w1Scroll: Object.freeze({ en: 'Scroll to enter', bn: 'ভেতরে ঢুকতে স্ক্রল করুন' }),
+          w2Kicker: Object.freeze({ en: '02 · The Emergence', bn: '০২ · আত্মপ্রকাশ' }),
+          w2Title: Object.freeze({ en: 'EVERYTHING STARTS WITH AN IDEA.', bn: 'প্রতিটি সৃষ্টির শুরু একটি ভাবনায়।' }),
+          w2Lead: Object.freeze({
+            en: 'I am Subrata Sarker — an early-career Graphic Designer and Digital Designer from Bangladesh focused on clear visual identity, print craft, and thoughtful web experiences.',
+            bn: 'আমি সুব্রত সরকার — বাংলাদেশের একজন উদীয়মান গ্রাফিক ও ডিজিটাল ডিজাইনার। পরিষ্কার ভিজ্যুয়াল আইডেন্টিটি, প্রিন্ট ডিজাইনের নিখুঁত কাজ আর সহজ-সুন্দর ওয়েব অভিজ্ঞতা গড়তেই আমার মন।',
+          }),
+          w2Training: Object.freeze({
+            en: '3-month course at E Learning and Earning Limited (marketing, design, website creation). Adobe Illustrator foundation: logos, menus, desk calendars, ID cards, visiting cards.',
+            bn: 'E Learning and Earning Limited-এ ৩ মাসের কোর্স (মার্কেটিং, ডিজাইন ও ওয়েবসাইট তৈরি)। লোগো, মেনু, ডেস্ক ক্যালেন্ডার, আইডি কার্ড ও ভিজিটিং কার্ডে Adobe Illustrator-এর ভিত্তি।',
+          }),
+          w3Kicker: Object.freeze({ en: '03 · The Creative Dimension', bn: '০৩ · সৃজনশীল মাত্রা' }),
+          w4Kicker: Object.freeze({ en: '04 · The Experimental Lab', bn: '০৪ · পরীক্ষাগার' }),
+          focusPrefix: Object.freeze({ en: 'Focus: ', bn: 'মূল লক্ষ্য: ' }),
+          w5Kicker: Object.freeze({ en: '05 · The Portfolio Gallery', bn: '০৫ · প্রদর্শনী গ্যালারি' }),
+          inspectBtn: Object.freeze({ en: 'View details', bn: 'বিস্তারিত দেখুন' }),
+          w6Kicker: Object.freeze({ en: '06 · The Expansion', bn: '০৬ · নতুন দিগন্ত' }),
+          w6Title: Object.freeze({ en: 'THE NEXT DIMENSION IS ALWAYS WAITING.', bn: 'নতুন দিগন্ত সবসময় অপেক্ষা করে থাকে।' }),
+          w6Lead: Object.freeze({
+            en: 'Each project is a chance to strip away noise, sharpen craft, and turn an early idea into something clear, useful, and memorable — from a crisp print card to an offline-ready web app.',
+            bn: 'প্রতিটি কাজই আমার কাছে বাড়তি কোলাহল সরিয়ে দক্ষতা ঝালিয়ে নেওয়ার সুযোগ — একটা ছিমছাম ভিজিটিং কার্ড হোক বা অফলাইনে চলা ওয়েব অ্যাপ, কাঁচা ভাবনাকে স্পষ্ট রূপ দিতে চাই।',
+          }),
+          w7Kicker: Object.freeze({ en: '07 · The Connection', bn: '০৭ · সংযোগ' }),
+          w7Title: Object.freeze({ en: "LET'S CREATE WHAT'S NEXT.", bn: 'চলুন, পরের কাজটা একসাথে গড়ি।' }),
+          w7Lead: Object.freeze({
+            en: 'Open to graphic design, brand identity, print layouts, web creation, and thoughtful collaborations.',
+            bn: 'গ্রাফিক ডিজাইন, ব্র্যান্ড আইডেন্টিটি, প্রিন্ট লেআউট, ওয়েবসাইট তৈরি কিংবা নতুন কোনো ভাবনায় একসাথে কাজ করতে আগ্রহী।',
+          }),
+          copyEmail: Object.freeze({ en: 'Copy email', bn: 'ইমেইল কপি' }),
+          copiedEmail: Object.freeze({ en: 'Copied', bn: 'কপি হয়েছে' }),
+          pause: Object.freeze({ en: 'Pause', bn: 'থামান' }),
+          play: Object.freeze({ en: 'Play', bn: 'চালু' }),
+          hide: Object.freeze({ en: 'Hide', bn: 'লুকান' }),
+          show: Object.freeze({ en: 'Controls', bn: 'কন্ট্রোল' }),
+          close: Object.freeze({ en: 'Close', bn: 'বন্ধ করুন' }),
+          returnBtn: Object.freeze({ en: 'Return to gallery', bn: 'গ্যালারিতে ফিরুন' }),
+          objectiveH: Object.freeze({ en: 'Design Intent', bn: 'ডিজাইনের উদ্দেশ্য' }),
+          roleH: Object.freeze({ en: 'My Role', bn: 'আমার ভূমিকা' }),
+          toolsH: Object.freeze({ en: 'Tools', bn: 'টুলস' }),
+          portraitAlt: Object.freeze({
+            en: 'Portrait of Subrata Sarker, Graphic Designer and Digital Designer from Bangladesh',
+            bn: 'সুব্রত সরকারের প্রতিকৃতি — গ্রাফিক ও ডিজিটাল ডিজাইনার, বাংলাদেশ',
+          }),
+        });
+
+        const WORLDS = Object.freeze([
+          Object.freeze({ index: '01', en: 'Void', bn: 'শূন্যতা', t: 0.02 }),
+          Object.freeze({ index: '02', en: 'Emergence', bn: 'প্রকাশ', t: 0.17 }),
+          Object.freeze({ index: '03', en: 'Dimension', bn: 'মাত্রা', t: 0.33 }),
+          Object.freeze({ index: '04', en: 'Lab', bn: 'ল্যাব', t: 0.49 }),
+          Object.freeze({ index: '05', en: 'Gallery', bn: 'গ্যালারি', t: 0.65 }),
+          Object.freeze({ index: '06', en: 'Expansion', bn: 'দিগন্ত', t: 0.84 }),
+          Object.freeze({ index: '07', en: 'Connection', bn: 'সংযোগ', t: 0.96 }),
+        ]);
+
+        const DISCIPLINES = Object.freeze([
+          Object.freeze({
+            index: '01',
+            title: Object.freeze({ en: 'Brand Identity', bn: 'ব্র্যান্ড আইডেন্টিটি' }),
+            summary: Object.freeze({
+              en: 'Clean logos, balanced color palettes, and visual marks built for instant recognition and trust.',
+              bn: 'পরিচ্ছন্ন লোগো, মানানসই রঙের সমন্বয় আর এমন ভিজ্যুয়াল চিহ্ন যা দেখলেই ভরসা তৈরি হয়।',
+            }),
+            tags: Object.freeze(['Adobe Illustrator', 'Logos', 'Color Pairing']),
+          }),
+          Object.freeze({
+            index: '02',
+            title: Object.freeze({ en: 'Print Design', bn: 'প্রিন্ট ডিজাইন' }),
+            summary: Object.freeze({
+              en: 'Visiting cards, menus, desk calendars, and ID cards laid out with sharp spacing and print-ready care.',
+              bn: 'ভিজিটিং কার্ড, মেনু, ডেস্ক ক্যালেন্ডার আর আইডি কার্ড — ছাপার জন্য পরিপাটি লেআউট।',
+            }),
+            tags: Object.freeze(['Visiting Cards', 'Menus', 'Calendars & IDs']),
+          }),
+          Object.freeze({
+            index: '03',
+            title: Object.freeze({ en: 'Web Creation', bn: 'ওয়েবসাইট তৈরি' }),
+            summary: Object.freeze({
+              en: 'Clean static HTML portfolios and responsive websites published live on GitHub Pages with SEO fundamentals.',
+              bn: 'GitHub Pages-এ লাইভ পরিচ্ছন্ন স্ট্যাটিক HTML পোর্টফোলিও ও SEO ভিত্তিসহ ওয়েবসাইট।',
+            }),
+            tags: Object.freeze(['HTML/CSS', 'GitHub Pages', 'SEO']),
+          }),
+          Object.freeze({
+            index: '04',
+            title: Object.freeze({ en: 'App Building', bn: 'অ্যাপ তৈরি' }),
+            summary: Object.freeze({
+              en: 'Useful, mobile-friendly web apps and offline-first PWAs built using Google AI Studio Build mode.',
+              bn: 'Google AI Studio Build mode দিয়ে তৈরি মোবাইল-বান্ধব ও অফলাইন-প্রথম PWA।',
+            }),
+            tags: Object.freeze(['Google AI Studio', 'PWA', 'Mobile UX']),
+          }),
+          Object.freeze({
+            index: '05',
+            title: Object.freeze({ en: 'AI Video', bn: 'AI ভিডিও' }),
+            summary: Object.freeze({
+              en: 'Short, atmospheric AI product-ad videos crafted with slow cinematic pacing, lighting direction, and reveal shots.',
+              bn: 'ধীর সিনেমাটিক শট ও আকর্ষণীয় রিভিল দিয়ে সাজানো সংক্ষিপ্ত AI প্রোডাক্ট বিজ্ঞাপন ভিডিও।',
+            }),
+            tags: Object.freeze(['Product Ads', '60fps Pacing', 'Visual Mood']),
+          }),
+          Object.freeze({
+            index: '06',
+            title: Object.freeze({ en: 'Interactive Experiences', bn: 'ইন্টারেক্টিভ অভিজ্ঞতা' }),
+            summary: Object.freeze({
+              en: 'Scroll-driven visual storytelling combining clear typography, bilingual switching, and restrained 3D spaces.',
+              bn: 'পরিষ্কার টাইপোগ্রাফি, বাংলা-ইংরেজি ভাষা পরিবর্তন আর সংযত 3D স্পেস মিলিয়ে স্ক্রল গল্প।',
+            }),
+            tags: Object.freeze(['Three.js', 'EN / BN', 'Scroll Narrative']),
+          }),
+        ]);
+
+        const STAGES = Object.freeze([
+          Object.freeze({
+            index: '01',
+            title: Object.freeze({ en: 'Discover', bn: 'জানা' }),
+            desc: Object.freeze({
+              en: 'Understand the subject, audience, and what the final piece needs to communicate clearly.',
+              bn: 'কাজের বিষয়, দর্শক কারা আর মূল বার্তাটি কী — শুরুতেই পরিষ্কার করে নেওয়া।',
+            }),
+            focus: Object.freeze({ en: 'Clear goal', bn: 'স্পষ্ট লক্ষ্য' }),
+          }),
+          Object.freeze({
+            index: '02',
+            title: Object.freeze({ en: 'Research', bn: 'গবেষণা' }),
+            desc: Object.freeze({
+              en: 'Look closely at real references, color psychology, print sizes, and layout clarity.',
+              bn: 'রঙের মনস্তত্ত্ব, ছাপার মাপ আর ভালো রেফারেন্স খুঁটিয়ে দেখে শক্ত ভিত তৈরি।',
+            }),
+            focus: Object.freeze({ en: 'Direction notes', bn: 'দিকনির্দেশনা' }),
+          }),
+          Object.freeze({
+            index: '03',
+            title: Object.freeze({ en: 'Imagine', bn: 'কল্পনা' }),
+            desc: Object.freeze({
+              en: 'Explore fresh visual metaphors, typography balance, and uncluttered compositions.',
+              bn: 'অযথা ভিড় এড়িয়ে নতুন ভিজ্যুয়াল রূপক ও পরিপাটি বিন্যাস ভাবা।',
+            }),
+            focus: Object.freeze({ en: 'Concept sketch', bn: 'প্রাথমিক ধারণা' }),
+          }),
+          Object.freeze({
+            index: '04',
+            title: Object.freeze({ en: 'Design', bn: 'ডিজাইন' }),
+            desc: Object.freeze({
+              en: 'Craft exact vectors in Adobe Illustrator or structured digital frames with readable contrast.',
+              bn: 'Adobe Illustrator-এ নিখুঁত ভেক্টর অথবা পরিষ্কার কনট্রাস্টসহ ডিজিটাল ফ্রেম।',
+            }),
+            focus: Object.freeze({ en: 'Visual system', bn: 'ভিজ্যুয়াল রূপ' }),
+          }),
+          Object.freeze({
+            index: '05',
+            title: Object.freeze({ en: 'Build', bn: 'নির্মাণ' }),
+            desc: Object.freeze({
+              en: 'Turn the design into clean HTML, responsive PWA screens, or rendered ad sequences.',
+              bn: 'ডিজাইনকে পরিচ্ছন্ন HTML ওয়েবসাইট, PWA স্ক্রিন বা ভিডিও সিকোয়েন্সে রূপ দেওয়া।',
+            }),
+            focus: Object.freeze({ en: 'Working output', bn: 'কার্যকর রূপ' }),
+          }),
+          Object.freeze({
+            index: '06',
+            title: Object.freeze({ en: 'Refine', bn: 'পরিমার্জন' }),
+            desc: Object.freeze({
+              en: 'Check spacing on 390px mobile screens, uncropped full frames, and EN/BN readability.',
+              bn: '৩৯০px মোবাইলে স্পেসিং, পুরো অক্ষত ফ্রেম ও বাংলা-ইংরেজি পঠনযোগ্যতা যাচাই।',
+            }),
+            focus: Object.freeze({ en: 'Polished final', bn: 'নিখুঁত চূড়ান্ত' }),
+          }),
+        ]);
+
+        const PROJECTS = Object.freeze([
+          Object.freeze({
+            id: 'medha-academy',
+            index: '01',
+            title: 'Medha Academy',
+            accent: '#0F4C5C',
+            secondary: '#F2A900',
+            category: Object.freeze({ en: 'Logo & Brand Identity', bn: 'লোগো ও ব্র্যান্ড আইডেন্টিটি' }),
+            meta: Object.freeze({ en: 'SSC / HSC / Admission · #0F4C5C · #F2A900', bn: 'SSC / HSC / ভর্তি · #0F4C5C · #F2A900' }),
+            overview: Object.freeze({
+              en: 'Logo and brand identity for a fictional coaching centre. A deep teal M (#0F4C5C) holds an open amber book (#F2A900) — built for trust and success.',
+              bn: 'কাল্পনিক কোচিং সেন্টারের লোগো ও ব্র্যান্ড আইডেন্টিটি। গাঢ় টিল M (#0F4C5C) ধরে আছে খোলা অ্যাম্বার বই (#F2A900) — বিশ্বাস ও সাফল্যের প্রতীক।',
+            }),
+            objective: Object.freeze({
+              en: 'Create a clear academic mark communicating trust and confidence across print and digital stationery.',
+              bn: 'প্রিন্ট আর ডিজিটাল দুই মাধ্যমেই অভিভাবকদের ভরসা ও শিক্ষার্থীদের আত্মবিশ্বাস প্রকাশ করা।',
+            }),
+            role: Object.freeze({ en: 'Logo & Color Direction', bn: 'লোগো ও রঙ পরিকল্পনা' }),
+            tools: Object.freeze(['Adobe Illustrator', 'Vector Logo', 'Brand Palette']),
+          }),
+          Object.freeze({
+            id: 'hungry-fork',
+            index: '02',
+            title: 'The Hungry Fork',
+            accent: '#D9481E',
+            secondary: '#F2A900',
+            category: Object.freeze({ en: 'Restaurant Visiting Card', bn: 'রেস্টুরেন্ট ভিজিটিং কার্ড' }),
+            meta: Object.freeze({ en: 'Print Design · Dhanmondi, Dhaka', bn: 'প্রিন্ট ডিজাইন · ধানমন্ডি, ঢাকা' }),
+            overview: Object.freeze({
+              en: 'Two-sided visiting card for a restaurant concept in Dhanmondi, Dhaka: cream front with orange-red and amber mark, dark readable contact back.',
+              bn: 'ধানমন্ডি, ঢাকার রেস্টুরেন্ট ভিজিটিং কার্ড: ক্রিম সামনের দিকে কমলা-লাল/অ্যাম্বার লোগো আর পেছনে গাঢ় যোগাযোগের তথ্য।',
+            }),
+            objective: Object.freeze({
+              en: 'Pair warm hospitality on the front face with high-contrast contact details on the reverse.',
+              bn: 'সামনে উষ্ণ আমন্ত্রণ আর পেছনে সহজে পড়ার মতো যোগাযোগের তথ্যের ভারসাম্য।',
+            }),
+            role: Object.freeze({ en: 'Print Layout & Typography', bn: 'প্রিন্ট লেআউট ও টাইপোগ্রাফি' }),
+            tools: Object.freeze(['Adobe Illustrator', 'Print Layout', 'Visiting Card']),
+          }),
+          Object.freeze({
+            id: 'essence-ad',
+            index: '03',
+            title: 'ESSENCE',
+            accent: '#9E1B2B',
+            secondary: '#E8A4A8',
+            category: Object.freeze({ en: 'AI Product Advertisement', bn: 'AI প্রোডাক্ট বিজ্ঞাপন' }),
+            meta: Object.freeze({ en: '15s · 60fps · "The Power of Presence"', bn: '১৫ সেকেন্ড · 60fps · "The Power of Presence"' }),
+            overview: Object.freeze({
+              en: 'Premium-styled AI perfume advertisement featuring a red bottle and "The Power of Presence", with slow cinematic shots and a liquid-splash reveal.',
+              bn: 'লাল বোতল ও "The Power of Presence" ট্যাগলাইন নিয়ে ১৫ সেকেন্ডের AI পারফিউম বিজ্ঞাপন — ধীর শট ও তরল-স্প্ল্যাশ রিভিল।',
+            }),
+            objective: Object.freeze({
+              en: 'Tell a cohesive product story using crimson atmosphere, deliberate camera pacing, and 60fps clarity.',
+              bn: 'নিয়ন্ত্রিত লাল আবহ ও ধীর সিনেমাটিক গতিতে একটি প্রোডাক্টকে দৃষ্টিনন্দনভাবে তুলে ধরা।',
+            }),
+            role: Object.freeze({ en: 'Direction & AI Video Pacing', bn: 'ডিরেকশন ও AI ভিডিও ছন্দ' }),
+            tools: Object.freeze(['AI Video', '60fps Pacing', 'Product Storytelling']),
+          }),
+          Object.freeze({
+            id: 'med3d-bd',
+            index: '04',
+            title: 'Med3D BD',
+            accent: '#0F6B78',
+            secondary: '#6FD3C6',
+            category: Object.freeze({ en: 'Offline-First Study PWA', bn: 'অফলাইন-প্রথম স্টাডি PWA' }),
+            meta: Object.freeze({ en: 'Bengali-First · HSC + Medical/Dental Admission', bn: 'বাংলা-প্রথম · HSC ও মেডিকেল/ডেন্টাল ভর্তি' }),
+            overview: Object.freeze({
+              en: 'Bengali-first, offline-first Biology study PWA built for HSC and medical/dental admission students.',
+              bn: 'HSC ও মেডিকেল/ডেন্টাল ভর্তি পরীক্ষার্থীদের জন্য বাংলা-প্রথম ও অফলাইন-প্রথম জীববিজ্ঞান স্টাডি PWA।',
+            }),
+            objective: Object.freeze({
+              en: 'Keep structured Biology study fast and accessible in Bengali even on limited mobile data.',
+              bn: 'কম ডেটাতেও মোবাইলে বাংলায় সহজে জীববিজ্ঞান পড়ার সুযোগ তৈরি করা।',
+            }),
+            role: Object.freeze({ en: 'Concept & Google AI Studio Build', bn: 'ধারণা ও Google AI Studio নির্মাণ' }),
+            tools: Object.freeze(['Google AI Studio', 'PWA', 'Offline-First']),
+            liveUrl: 'https://bio3-d-admission.vercel.app',
+            liveLabel: Object.freeze({ en: 'Open Med3D BD', bn: 'Med3D BD খুলুন' }),
+          }),
+          Object.freeze({
+            id: 'portfolio-site',
+            index: '05',
+            title: 'Subrata Sarker Portfolio',
+            accent: '#7E9DF0',
+            secondary: '#E4E6EE',
+            category: Object.freeze({ en: 'Portfolio Website', bn: 'পোর্টফোলিও ওয়েবসাইট' }),
+            meta: Object.freeze({ en: 'GitHub Pages · SEO · Search Console', bn: 'GitHub Pages · SEO · Search Console' }),
+            overview: Object.freeze({
+              en: 'Main portfolio website live on GitHub Pages with SEO metadata and Google Search Console registration.',
+              bn: 'GitHub Pages-এ লাইভ থাকা মূল পোর্টফোলিও ওয়েবসাইট — SEO ও Google Search Console-এ নিবন্ধিত।',
+            }),
+            objective: Object.freeze({
+              en: 'Provide a fast, discoverable home for design work beside this third immersive 3D experience.',
+              bn: 'এই ৩D অভিজ্ঞতার পাশাপাশি মূল কাজগুলোর একটি হালকা ও সহজে খুঁজে পাওয়া ঠিকানা।',
+            }),
+            role: Object.freeze({ en: 'Design, HTML & SEO Setup', bn: 'ডিজাইন, HTML ও SEO সেটআপ' }),
+            tools: Object.freeze(['HTML', 'CSS', 'GitHub Pages', 'SEO']),
+            liveUrl: 'https://mypersonalcodebackups-ai.github.io/Subrata-Sarker/',
+            liveLabel: Object.freeze({ en: 'Visit main portfolio', bn: 'মূল পোর্টফোলিও দেখুন' }),
+          }),
+        ]);
+
+        // --- Safe helpers ---
+        function sanitizeUrl(raw) {
+          if (typeof raw !== 'string') return '';
+          const value = raw.trim();
+          if (!value) return '';
+          if (value.startsWith('mailto:') || value.startsWith('./') || value.startsWith('/')) {
+            return value;
+          }
+          try {
+            const parsed = new URL(value);
+            return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : '';
+          } catch (e) {
+            return '';
+          }
+        }
+
+        function readStoredLang() {
+          try {
+            const saved = window.localStorage.getItem(STORAGE_KEY);
+            if (ALLOWED_LANGS.indexOf(saved) !== -1) return saved;
+          } catch (e) {}
+          return 'en';
+        }
+
+        function writeStoredLang(value) {
+          if (ALLOWED_LANGS.indexOf(value) === -1) return;
+          try {
+            window.localStorage.setItem(STORAGE_KEY, value);
+          } catch (e) {}
+        }
+
+        function clearNode(el) {
+          while (el.firstChild) el.removeChild(el.firstChild);
+        }
+
+        function svgEl(tag, attrs, text) {
+          const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+              node.setAttribute(k, String(attrs[k]));
+            });
+          }
+          if (typeof text === 'string') node.textContent = text;
+          return node;
+        }
+
+        function buildProjectSvg(id) {
+          const svg = svgEl('svg', {
+            viewBox: '0 0 800 600',
+            preserveAspectRatio: 'xMidYMid meet',
+            role: 'img',
+            'aria-label': id + ' design plate',
+          });
+
+          if (id === 'medha-academy') {
+            svg.appendChild(svgEl('rect', { width: '800', height: '600', fill: '#0A252D' }));
+            svg.appendChild(svgEl('rect', { x: '44', y: '44', width: '712', height: '512', fill: '#0F4C5C', stroke: '#F2A900', 'stroke-opacity': '0.35', 'stroke-width': '2' }));
+            svg.appendChild(svgEl('path', { d: 'M245 360V165h52l103 128 103-128h52v195h-54V250l-101 124-101-124v110h-54z', fill: '#0A252D' }));
+            svg.appendChild(svgEl('path', { d: 'M260 350V178h40l100 124 100-124h40v172h-42V244L400 364 302 244v106h-42z', fill: '#E8F3F5' }));
+            svg.appendChild(svgEl('path', { d: 'M400 205c-28-20-62-22-94-12v72c32-10 66-8 94 12 28-20 62-22 94-12v-72c-32-10-66-8-94 12z', fill: '#F2A900' }));
+            svg.appendChild(svgEl('line', { x1: '400', y1: '205', x2: '400', y2: '277', stroke: '#0F4C5C', 'stroke-width': '5' }));
+            svg.appendChild(svgEl('text', { x: '400', y: '448', 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'Manrope, sans-serif', 'font-size': '44', 'font-weight': '800', 'letter-spacing': '4' }, 'MEDHA ACADEMY'));
+            svg.appendChild(svgEl('text', { x: '400', y: '488', 'text-anchor': 'middle', fill: '#F2A900', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '18', 'letter-spacing': '3' }, 'SSC · HSC · ADMISSION'));
+          } else if (id === 'hungry-fork') {
+            svg.appendChild(svgEl('rect', { width: '800', height: '600', fill: '#14110E' }));
+            // Front cream card (top-left, completely unobstructed)
+            svg.appendChild(svgEl('rect', { x: '48', y: '48', width: '430', height: '240', rx: '8', fill: '#F6EFE2', stroke: '#D9481E', 'stroke-width': '3' }));
+            svg.appendChild(svgEl('circle', { cx: '263', cy: '132', r: '34', fill: '#D9481E' }));
+            svg.appendChild(svgEl('path', { d: 'M253 112v40M263 112v40M273 112v40M263 152v20', stroke: '#F6EFE2', 'stroke-width': '4', 'stroke-linecap': 'round' }));
+            svg.appendChild(svgEl('text', { x: '263', y: '214', 'text-anchor': 'middle', fill: '#231814', 'font-family': 'Manrope, sans-serif', 'font-size': '26', 'font-weight': '800' }, 'THE HUNGRY FORK'));
+            svg.appendChild(svgEl('text', { x: '263', y: '244', 'text-anchor': 'middle', fill: '#D9481E', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', 'letter-spacing': '2' }, 'DHANMONDI · DHAKA'));
+            // Back dark card (bottom-right, clear separation)
+            svg.appendChild(svgEl('rect', { x: '322', y: '312', width: '430', height: '240', rx: '8', fill: '#1C1917', stroke: '#F2A900', 'stroke-width': '2' }));
+            svg.appendChild(svgEl('line', { x1: '356', y1: '362', x2: '436', y2: '362', stroke: '#D9481E', 'stroke-width': '4' }));
+            svg.appendChild(svgEl('text', { x: '356', y: '404', fill: '#F6EFE2', 'font-family': 'Manrope, sans-serif', 'font-size': '20', 'font-weight': '700' }, 'Front / Back Print Layout'));
+            svg.appendChild(svgEl('text', { x: '356', y: '440', fill: '#F2A900', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '14' }, 'Cream Front · Dark Contact Back'));
+            svg.appendChild(svgEl('text', { x: '356', y: '472', fill: '#C7BFB4', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'Dhanmondi, Dhaka, Bangladesh'));
+            svg.appendChild(svgEl('text', { x: '356', y: '504', fill: '#C7BFB4', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'Adobe Illustrator · Visiting Card'));
+          } else if (id === 'essence-ad') {
+            const defs = svgEl('defs');
+            const grad = svgEl('radialGradient', { id: 'essGlow', cx: '50%', cy: '45%', r: '55%' });
+            grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#C11E33', 'stop-opacity': '0.85' }));
+            grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#140508', 'stop-opacity': '1' }));
+            defs.appendChild(grad);
+            svg.appendChild(defs);
+            svg.appendChild(svgEl('rect', { width: '800', height: '600', fill: 'url(#essGlow)' }));
+            svg.appendChild(svgEl('rect', { x: '332', y: '145', width: '136', height: '32', fill: '#22181A', stroke: '#E8A4A8', 'stroke-width': '2' }));
+            svg.appendChild(svgEl('rect', { x: '305', y: '190', width: '190', height: '245', rx: '14', fill: '#7E1220', stroke: '#F0B6BA', 'stroke-width': '2' }));
+            svg.appendChild(svgEl('rect', { x: '330', y: '262', width: '140', height: '94', fill: '#120709', stroke: '#E8A4A8', 'stroke-opacity': '0.55' }));
+            svg.appendChild(svgEl('text', { x: '400', y: '310', 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'Manrope, sans-serif', 'font-size': '22', 'font-weight': '700', 'letter-spacing': '5' }, 'ESSENCE'));
+            svg.appendChild(svgEl('text', { x: '400', y: '334', 'text-anchor': 'middle', fill: '#E8A4A8', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '10', 'letter-spacing': '2' }, '15S · 60FPS'));
+            svg.appendChild(svgEl('ellipse', { cx: '400', cy: '458', rx: '165', ry: '18', fill: '#E8A4A8', 'fill-opacity': '0.2' }));
+            svg.appendChild(svgEl('text', { x: '400', y: '518', 'text-anchor': 'middle', fill: '#F7E3E5', 'font-family': 'Manrope, sans-serif', 'font-size': '22', 'font-weight': '600', 'letter-spacing': '3' }, 'THE POWER OF PRESENCE'));
+          } else if (id === 'med3d-bd') {
+            svg.appendChild(svgEl('rect', { width: '800', height: '600', fill: '#081F26' }));
+            svg.appendChild(svgEl('rect', { x: '70', y: '68', width: '660', height: '464', rx: '16', fill: '#0F3D47', stroke: '#6FD3C6', 'stroke-opacity': '0.5', 'stroke-width': '2' }));
+            // Phone frame preview
+            svg.appendChild(svgEl('rect', { x: '130', y: '112', width: '198', height: '376', rx: '22', fill: '#071B20', stroke: '#6FD3C6', 'stroke-width': '2' }));
+            svg.appendChild(svgEl('circle', { cx: '229', cy: '235', r: '54', fill: 'none', stroke: '#6FD3C6', 'stroke-width': '3' }));
+            svg.appendChild(svgEl('circle', { cx: '229', cy: '235', r: '26', fill: '#0F6B78', stroke: '#F2A900', 'stroke-width': '3' }));
+            svg.appendChild(svgEl('text', { x: '229', y: '348', 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'Manrope, sans-serif', 'font-size': '22', 'font-weight': '800' }, 'Med3D BD'));
+            svg.appendChild(svgEl('text', { x: '229', y: '378', 'text-anchor': 'middle', fill: '#6FD3C6', 'font-family': 'Noto Sans Bengali, sans-serif', 'font-size': '15' }, 'জীববিজ্ঞান স্টাডি PWA'));
+            svg.appendChild(svgEl('rect', { x: '165', y: '410', width: '128', height: '32', rx: '4', fill: '#0F6B78' }));
+            svg.appendChild(svgEl('text', { x: '229', y: '431', 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '11' }, 'OFFLINE-FIRST'));
+            // Right info column
+            svg.appendChild(svgEl('text', { x: '375', y: '195', fill: '#6FD3C6', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '14', 'letter-spacing': '2' }, 'BENGALI-FIRST PWA'));
+            svg.appendChild(svgEl('text', { x: '375', y: '250', fill: '#FFFFFF', 'font-family': 'Manrope, sans-serif', 'font-size': '40', 'font-weight': '800' }, 'Med3D BD'));
+            svg.appendChild(svgEl('text', { x: '375', y: '296', fill: '#D5EFEA', 'font-family': 'Plus Jakarta Sans, sans-serif', 'font-size': '20' }, 'HSC + Medical/Dental Admission'));
+            svg.appendChild(svgEl('text', { x: '375', y: '344', fill: '#9CC8C2', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '14' }, 'Built with Google AI Studio'));
+            svg.appendChild(svgEl('text', { x: '375', y: '378', fill: '#9CC8C2', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'bio3-d-admission.vercel.app'));
+          } else {
+            svg.appendChild(svgEl('rect', { width: '800', height: '600', fill: '#07080D' }));
+            svg.appendChild(svgEl('rect', { x: '64', y: '76', width: '672', height: '448', rx: '10', fill: '#10131D', stroke: '#7E9DF0', 'stroke-opacity': '0.5', 'stroke-width': '2' }));
+            svg.appendChild(svgEl('rect', { x: '64', y: '76', width: '672', height: '46', fill: '#161B2A' }));
+            svg.appendChild(svgEl('circle', { cx: '96', cy: '99', r: '6', fill: '#7E9DF0' }));
+            svg.appendChild(svgEl('text', { x: '120', y: '104', fill: '#C8CEE0', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'mypersonalcodebackups-ai.github.io/Subrata-Sarker/'));
+            svg.appendChild(svgEl('text', { x: '112', y: '220', fill: '#7E9DF0', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '14', 'letter-spacing': '3' }, 'DARK · LIGHT · 3D'));
+            svg.appendChild(svgEl('text', { x: '112', y: '286', fill: '#FFFFFF', 'font-family': 'Manrope, sans-serif', 'font-size': '46', 'font-weight': '800' }, 'Subrata Sarker'));
+            svg.appendChild(svgEl('text', { x: '112', y: '332', fill: '#B6BDCE', 'font-family': 'Plus Jakarta Sans, sans-serif', 'font-size': '22' }, 'Graphic Designer & Digital Designer'));
+            svg.appendChild(svgEl('rect', { x: '112', y: '382', width: '165', height: '60', fill: '#1B2336', stroke: '#7E9DF0', 'stroke-opacity': '0.45' }));
+            svg.appendChild(svgEl('text', { x: '194', y: '418', 'text-anchor': 'middle', fill: '#E4E8F5', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'GitHub Pages'));
+            svg.appendChild(svgEl('rect', { x: '298', y: '382', width: '165', height: '60', fill: '#1B2336', stroke: '#7E9DF0', 'stroke-opacity': '0.45' }));
+            svg.appendChild(svgEl('text', { x: '380', y: '418', 'text-anchor': 'middle', fill: '#E4E8F5', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'SEO Ready'));
+            svg.appendChild(svgEl('rect', { x: '484', y: '382', width: '200', height: '60', fill: '#1B2336', stroke: '#7E9DF0', 'stroke-opacity': '0.45' }));
+            svg.appendChild(svgEl('text', { x: '584', y: '418', 'text-anchor': 'middle', fill: '#E4E8F5', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13' }, 'Search Console'));
+          }
+
+          return svg;
+        }
+
+        // --- App State ---
+        let lang = readStoredLang();
+        let activeWorld = 0;
+        let activeDiscipline = 0;
+        let activeStage = 0;
+        let activeProject = 0;
+        let controlsHidden = false;
+        let prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let paused = prefersReducedMotion;
+
+        // DOM references
+        const progressFill = document.getElementById('progress-fill');
+        const panels = WORLDS.map(function (_, idx) {
+          return document.getElementById('panel-' + idx);
+        });
+        const dockWorlds = document.getElementById('dock-worlds');
+        const w3Selector = document.getElementById('w3-selector');
+        const w4Selector = document.getElementById('w4-selector');
+        const w5Selector = document.getElementById('w5-selector');
+        const w7Socials = document.getElementById('w7-socials');
+
+        function t(obj) {
+          return obj[lang] || obj.en;
+        }
+
+        function setSafeLink(el, url) {
+          const safe = sanitizeUrl(url);
+          if (!safe) {
+            el.setAttribute('hidden', 'hidden');
+            return;
+          }
+          el.removeAttribute('hidden');
+          el.setAttribute('href', safe);
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+
+        function scrollToProgress(progress) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          window.scrollTo({
+            top: Math.max(0, Math.min(1, progress)) * maxScroll,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        }
+
+        function renderDock() {
+          clearNode(dockWorlds);
+          WORLDS.forEach(function (w, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dock-btn' + (idx === activeWorld ? ' active' : '');
+            btn.setAttribute('aria-label', w.index + ' ' + w[lang]);
+            btn.setAttribute('aria-current', idx === activeWorld ? 'step' : 'false');
+            btn.textContent = w.index;
+            const span = document.createElement('span');
+            span.className = 'dock-world-label';
+            span.textContent = ' ' + w[lang];
+            btn.appendChild(span);
+            btn.addEventListener('click', function () {
+              scrollToProgress(w.t);
+            });
+            dockWorlds.appendChild(btn);
+          });
+        }
+
+        function renderDiscipline() {
+          const item = DISCIPLINES[activeDiscipline];
+          document.getElementById('w3-index').textContent = item.index + ' / 06';
+          document.getElementById('w3-title').textContent = t(item.title);
+          document.getElementById('w3-summary').textContent = t(item.summary);
+          const list = document.getElementById('w3-tags');
+          clearNode(list);
+          item.tags.forEach(function (tag) {
+            const li = document.createElement('li');
+            li.className = 'tag-item';
+            li.textContent = tag;
+            list.appendChild(li);
+          });
+          clearNode(w3Selector);
+          DISCIPLINES.forEach(function (d, idx) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'step-btn' + (idx === activeDiscipline ? ' active' : '');
+            b.textContent = d.index;
+            b.addEventListener('click', function () {
+              activeDiscipline = idx;
+              renderDiscipline();
+            });
+            w3Selector.appendChild(b);
+          });
+        }
+
+        function renderStage() {
+          const item = STAGES[activeStage];
+          document.getElementById('w4-index').textContent = item.index + ' / 06';
+          document.getElementById('w4-title').textContent = t(item.title);
+          document.getElementById('w4-desc').textContent = t(item.desc);
+          document.getElementById('w4-focus').textContent = t(COPY.focusPrefix) + t(item.focus);
+          clearNode(w4Selector);
+          STAGES.forEach(function (s, idx) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'step-btn' + (idx === activeStage ? ' active' : '');
+            b.textContent = s.index;
+            b.addEventListener('click', function () {
+              activeStage = idx;
+              renderStage();
+            });
+            w4Selector.appendChild(b);
+          });
+        }
+
+        function renderProject() {
+          const proj = PROJECTS[activeProject];
+          document.getElementById('w5-index').textContent = proj.index + ' / 05';
+          document.getElementById('w5-title').textContent = proj.title;
+          document.getElementById('w5-meta').textContent = t(proj.category) + ' · ' + t(proj.meta);
+          document.getElementById('w5-overview').textContent = t(proj.overview);
+          document.getElementById('w5-open-modal').textContent = t(COPY.inspectBtn);
+          const art = document.getElementById('w5-art');
+          clearNode(art);
+          art.appendChild(buildProjectSvg(proj.id));
+          const liveEl = document.getElementById('w5-live-link');
+          if (proj.liveUrl && proj.liveLabel) {
+            liveEl.textContent = t(proj.liveLabel);
+            setSafeLink(liveEl, proj.liveUrl);
+          } else {
+            liveEl.setAttribute('hidden', 'hidden');
+          }
+          clearNode(w5Selector);
+          PROJECTS.forEach(function (p, idx) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'step-btn' + (idx === activeProject ? ' active' : '');
+            b.textContent = p.index + ' ' + p.title.split(' ')[0];
+            b.addEventListener('click', function () {
+              activeProject = idx;
+              renderProject();
+            });
+            w5Selector.appendChild(b);
+          });
+        }
+
+        function buildSocialSvg(label) {
+          const svg = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+          if (label === 'Facebook') {
+            svg.setAttribute('fill', 'currentColor');
+            svg.appendChild(svgEl('path', { d: 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.24-1.46 1.5-1.46h1.5V4.46A20 20 0 0 0 14.3 4.3c-2.18 0-3.68 1.33-3.68 3.77v2.43H8.15v3h2.47V21h2.88Z' }));
+          } else if (label === 'Instagram') {
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '1.9');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.appendChild(svgEl('rect', { x: '3', y: '3', width: '18', height: '18', rx: '5' }));
+            svg.appendChild(svgEl('circle', { cx: '12', cy: '12', r: '4' }));
+            svg.appendChild(svgEl('circle', { cx: '17.5', cy: '6.5', r: '1', fill: 'currentColor', stroke: 'none' }));
+          } else if (label === 'GitHub') {
+            svg.setAttribute('fill', 'currentColor');
+            svg.appendChild(svgEl('path', { d: 'M12 2.2A9.8 9.8 0 0 0 8.9 21.3c.49.09.67-.21.67-.47v-1.7c-2.73.59-3.3-1.16-3.3-1.16-.45-1.13-1.09-1.43-1.09-1.43-.89-.61.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.87 1.5 2.29 1.07 2.85.82.09-.63.34-1.07.62-1.31-2.18-.25-4.47-1.09-4.47-4.85 0-1.07.38-1.95 1.01-2.64-.1-.25-.44-1.25.1-2.6 0 0 .82-.26 2.69 1.01a9.35 9.35 0 0 1 4.9 0c1.87-1.27 2.69-1.01 2.69-1.01.54 1.35.2 2.35.1 2.6.63.69 1.01 1.57 1.01 2.64 0 3.77-2.29 4.6-4.48 4.84.35.3.66.9.66 1.82v2.7c0 .26.18.57.68.47A9.8 9.8 0 0 0 12 2.2Z' }));
+          } else {
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '1.9');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.appendChild(svgEl('rect', { x: '3', y: '5', width: '18', height: '14', rx: '2' }));
+            svg.appendChild(svgEl('path', { d: 'm3 7 9 6 9-6' }));
+          }
+          return svg;
+        }
+
+        function renderSocials() {
+          clearNode(w7Socials);
+          const allLinks = [
+            { label: 'Email', href: 'mailto:' + PROFILE.email, external: false },
+          ].concat(
+            PROFILE.socials.map(function (s) {
+              return { label: s.label, href: s.href, external: true };
+            })
+          );
+          allLinks.forEach(function (s) {
+            const safe = sanitizeUrl(s.href);
+            if (!safe) return;
+            const a = document.createElement('a');
+            a.className = 'social-tile';
+            a.setAttribute('href', safe);
+            a.setAttribute('aria-label', s.label);
+            a.setAttribute('title', s.label);
+            if (s.external) {
+              a.setAttribute('target', '_blank');
+              a.setAttribute('rel', 'noopener noreferrer');
+            }
+            a.appendChild(buildSocialSvg(s.label));
+            const label = document.createElement('span');
+            label.textContent = s.label;
+            a.appendChild(label);
+            w7Socials.appendChild(a);
+          });
+        }
+
+        function applyLanguage() {
+          document.documentElement.lang = lang;
+          document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+          document.getElementById('lang-bn').classList.toggle('active', lang === 'bn');
+          document.getElementById('back-portfolio-link').textContent = t(COPY.backMain);
+          document.getElementById('contact-jump-btn').textContent = t(COPY.contact);
+          document.getElementById('w1-kicker').textContent = t(COPY.w1Kicker);
+          document.getElementById('w1-title').textContent = t(COPY.w1Title);
+          document.getElementById('w1-sub').textContent = t(COPY.w1Sub);
+          document.getElementById('w1-role').textContent = t(COPY.w1Role);
+          document.getElementById('w1-scroll').textContent = t(COPY.w1Scroll);
+          document.getElementById('w2-kicker').textContent = t(COPY.w2Kicker);
+          document.getElementById('w2-title').textContent = t(COPY.w2Title);
+          document.getElementById('w2-lead').textContent = t(COPY.w2Lead);
+          document.getElementById('w2-training').textContent = t(COPY.w2Training);
+          document.getElementById('portrait-img').setAttribute('alt', t(COPY.portraitAlt));
+          document.getElementById('w3-kicker').textContent = t(COPY.w3Kicker);
+          document.getElementById('w4-kicker').textContent = t(COPY.w4Kicker);
+          document.getElementById('w5-kicker').textContent = t(COPY.w5Kicker);
+          document.getElementById('w6-kicker').textContent = t(COPY.w6Kicker);
+          document.getElementById('w6-title').textContent = t(COPY.w6Title);
+          document.getElementById('w6-lead').textContent = t(COPY.w6Lead);
+          document.getElementById('w7-kicker').textContent = t(COPY.w7Kicker);
+          document.getElementById('w7-title').textContent = t(COPY.w7Title);
+          document.getElementById('w7-lead').textContent = t(COPY.w7Lead);
+          document.getElementById('copy-email-btn').textContent = t(COPY.copyEmail);
+          document.getElementById('w7-main-link').textContent = t(COPY.backMain);
+          document.getElementById('motion-toggle').textContent = paused ? t(COPY.play) : t(COPY.pause);
+          document.getElementById('hide-toggle').textContent = controlsHidden ? t(COPY.show) : t(COPY.hide);
+          document.getElementById('modal-close').textContent = t(COPY.close);
+          document.getElementById('modal-return').textContent = t(COPY.returnBtn);
+          document.getElementById('modal-objective-h').textContent = t(COPY.objectiveH);
+          document.getElementById('modal-role-h').textContent = t(COPY.roleH);
+          document.getElementById('modal-tools-h').textContent = t(COPY.toolsH);
+          renderDock();
+          renderDiscipline();
+          renderStage();
+          renderProject();
+          renderSocials();
+        }
+
+        function openModal(proj) {
+          document.getElementById('modal-category').textContent = t(proj.category) + ' · ' + t(proj.meta);
+          document.getElementById('modal-title').textContent = proj.title;
+          document.getElementById('modal-overview').textContent = t(proj.overview);
+          document.getElementById('modal-objective').textContent = t(proj.objective);
+          document.getElementById('modal-role').textContent = t(proj.role);
+          const mArt = document.getElementById('modal-art');
+          clearNode(mArt);
+          mArt.appendChild(buildProjectSvg(proj.id));
+          const mTools = document.getElementById('modal-tools');
+          clearNode(mTools);
+          proj.tools.forEach(function (tool) {
+            const li = document.createElement('li');
+            li.className = 'tag-item';
+            li.textContent = tool;
+            mTools.appendChild(li);
+          });
+          const liveEl = document.getElementById('modal-live-link');
+          if (proj.liveUrl && proj.liveLabel) {
+            liveEl.textContent = t(proj.liveLabel);
+            setSafeLink(liveEl, proj.liveUrl);
+          } else {
+            liveEl.setAttribute('hidden', 'hidden');
+          }
+          document.getElementById('project-modal').classList.add('open');
+        }
+
+        function closeModal() {
+          document.getElementById('project-modal').classList.remove('open');
+        }
+
+        // Wire UI events
+        document.getElementById('lang-en').addEventListener('click', function () {
+          lang = 'en';
+          writeStoredLang(lang);
+          applyLanguage();
+        });
+        document.getElementById('lang-bn').addEventListener('click', function () {
+          lang = 'bn';
+          writeStoredLang(lang);
+          applyLanguage();
+        });
+        document.getElementById('contact-jump-btn').addEventListener('click', function () {
+          scrollToProgress(0.96);
+        });
+        document.getElementById('w5-open-modal').addEventListener('click', function () {
+          openModal(PROJECTS[activeProject]);
+        });
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('modal-return').addEventListener('click', closeModal);
+        document.getElementById('project-modal').addEventListener('click', function (e) {
+          if (e.target === this) closeModal();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeModal();
+        });
+        document.getElementById('copy-email-btn').addEventListener('click', function () {
+          const btn = this;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PROFILE.email).then(function () {
+              btn.textContent = t(COPY.copiedEmail);
+              setTimeout(function () {
+                btn.textContent = t(COPY.copyEmail);
+              }, 1600);
+            }).catch(function () {});
+          }
+        });
+        document.getElementById('motion-toggle').addEventListener('click', function () {
+          paused = !paused;
+          this.setAttribute('aria-pressed', String(paused));
+          this.textContent = paused ? t(COPY.play) : t(COPY.pause);
+          if (!paused) scheduleLoop();
+        });
+        document.getElementById('hide-toggle').addEventListener('click', function () {
+          controlsHidden = !controlsHidden;
+          document.body.classList.toggle('controls-hidden', controlsHidden);
+          this.setAttribute('aria-pressed', String(controlsHidden));
+          this.textContent = controlsHidden ? t(COPY.show) : t(COPY.hide);
+        });
+
+        function updateWorldFromProgress(p) {
+          progressFill.style.width = (p * 100).toFixed(2) + '%';
+          let nextWorld = 0;
+          if (p < 0.11) nextWorld = 0;
+          else if (p < 0.25) nextWorld = 1;
+          else if (p < 0.42) nextWorld = 2;
+          else if (p < 0.57) nextWorld = 3;
+          else if (p < 0.79) nextWorld = 4;
+          else if (p < 0.90) nextWorld = 5;
+          else nextWorld = 6;
+
+          if (nextWorld !== activeWorld) {
+            activeWorld = nextWorld;
+            panels.forEach(function (el, idx) {
+              el.classList.toggle('active', idx === activeWorld);
+            });
+            renderDock();
+          }
+
+          if (activeWorld === 2) {
+            const sub = Math.min(5, Math.max(0, Math.floor(((p - 0.25) / 0.17) * 6)));
+            if (sub !== activeDiscipline) {
+              activeDiscipline = sub;
+              renderDiscipline();
+            }
+          } else if (activeWorld === 3) {
+            const sub = Math.min(5, Math.max(0, Math.floor(((p - 0.42) / 0.15) * 6)));
+            if (sub !== activeStage) {
+              activeStage = sub;
+              renderStage();
+            }
+          } else if (activeWorld === 4) {
+            const sub = Math.min(4, Math.max(0, Math.floor(((p - 0.57) / 0.22) * 5)));
+            if (sub !== activeProject) {
+              activeProject = sub;
+              renderProject();
+            }
+          }
+        }
+
+        // Initial render before WebGL starts
+        applyLanguage();
+        updateWorldFromProgress(0);
+
+        // --- Three.js r128 7-World Engine ---
+        const canvas = document.getElementById('scene-canvas');
+        const fallback = document.getElementById('webgl-fallback');
+        let renderer = null;
+        let scene = null;
+        let camera = null;
+        let isSoftwareGl = false;
+        let disposed = false;
+        let rafId = null;
+
+        function createPlateTexture(proj) {
+          const c = document.createElement('canvas');
+          c.width = 512;
+          c.height = 384;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#090b10';
+          ctx.fillRect(0, 0, 512, 384);
+          ctx.strokeStyle = proj.accent;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(20, 20, 472, 344);
+          ctx.fillStyle = proj.accent;
+          ctx.globalAlpha = 0.22;
+          ctx.fillRect(20, 20, 472, 86);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#eef0f6';
+          ctx.font = '700 32px Manrope, sans-serif';
+          ctx.fillText(proj.title, 44, 198);
+          ctx.fillStyle = proj.secondary || '#b0b6c6';
+          ctx.font = '500 18px monospace';
+          ctx.fillText(proj.index + ' · ' + proj.category.en, 44, 72);
+          ctx.fillStyle = '#a8b0c4';
+          ctx.font = '500 16px monospace';
+          ctx.fillText(proj.meta.en, 44, 240);
+          const tex = new window.THREE.CanvasTexture(c);
+          tex.encoding = window.THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function initWebGL() {
+          if (!window.THREE) {
+            fallback.classList.add('visible');
+            return;
+          }
+          const THREE = window.THREE;
+          try {
+            renderer = new THREE.WebGLRenderer({
+              canvas: canvas,
+              antialias: true,
+              alpha: false,
+              powerPreference: 'high-performance',
+            });
+          } catch (e) {
+            fallback.classList.add('visible');
+            return;
+          }
+
+          const gl = renderer.getContext();
+          const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+          const rendererStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+          isSoftwareGl = /swiftshader|llvmpipe|software/i.test(rendererStr);
+
+          renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.outputEncoding = THREE.sRGBEncoding;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 0.88;
+
+          canvas.addEventListener('webglcontextlost', function (e) {
+            e.preventDefault();
+            disposed = true;
+            fallback.classList.add('visible');
+          });
+
+          scene = new THREE.Scene();
+          scene.background = new THREE.Color('#050608');
+          scene.fog = new THREE.FogExp2('#050608', 0.036);
+
+          camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.2, 180);
+          camera.position.set(0, 1.4, 9.2);
+
+          // Procedural Studio Environment (r128 compatible PMREM without RoomEnvironment addon)
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          const envScene = new THREE.Scene();
+          envScene.background = new THREE.Color('#0a0d14');
+          const boxGeo = new THREE.PlaneGeometry(24, 10);
+          const soft1 = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: '#dbe5ff', side: THREE.DoubleSide }));
+          soft1.position.set(0, 12, 6);
+          soft1.rotation.x = Math.PI / 2;
+          envScene.add(soft1);
+          const soft2 = new THREE.Mesh(new THREE.PlaneGeometry(18, 12), new THREE.MeshBasicMaterial({ color: '#6b91e8', side: THREE.DoubleSide }));
+          soft2.position.set(-14, 3, -4);
+          soft2.rotation.y = Math.PI / 2;
+          envScene.add(soft2);
+          const soft3 = new THREE.Mesh(new THREE.PlaneGeometry(18, 12), new THREE.MeshBasicMaterial({ color: '#e6c28f', side: THREE.DoubleSide }));
+          soft3.position.set(14, 2, 0);
+          soft3.rotation.y = -Math.PI / 2;
+          envScene.add(soft3);
+          const envRT = pmrem.fromScene(envScene, 0.04);
+          scene.environment = envRT.texture;
+          pmrem.dispose();
+
+          // Lighting (deep obsidian contrast tuned for r128)
+          scene.add(new THREE.HemisphereLight('#8899c4', '#05060a', 0.34));
+          const keyLight = new THREE.DirectionalLight('#e8eefc', 1.25);
+          keyLight.position.set(7, 10, 8);
+          scene.add(keyLight);
+          const rimLight = new THREE.DirectionalLight('#7e9df0', 1.15);
+          rimLight.position.set(-8, 4, -14);
+          scene.add(rimLight);
+          const warmAccent = new THREE.PointLight('#f2a900', 1.1, 22);
+          warmAccent.position.set(3, 2, -62);
+          scene.add(warmAccent);
+
+          // Shared Materials (r128 safe)
+          const chromeMat = new THREE.MeshPhysicalMaterial({
+            color: '#9aa4ba',
+            metalness: 0.96,
+            roughness: 0.16,
+            clearcoat: 0.65,
+            clearcoatRoughness: 0.1,
+            envMapIntensity: 0.95,
+          });
+          const obsidianMat = new THREE.MeshStandardMaterial({
+            color: '#0e1118',
+            metalness: 0.62,
+            roughness: 0.38,
+            envMapIntensity: 0.42,
+          });
+          const floorMat = new THREE.MeshStandardMaterial({
+            color: '#06070b',
+            metalness: 0.72,
+            roughness: 0.36,
+            envMapIntensity: 0.25,
+          });
+          const glassMat = new THREE.MeshPhysicalMaterial({
+            color: '#88a4ea',
+            metalness: 0.12,
+            roughness: 0.1,
+            transparent: true,
+            opacity: 0.18,
+            envMapIntensity: 0.85,
+          });
+          const accentMat = new THREE.MeshBasicMaterial({ color: '#5d7dd6' });
+          const warmCoreMat = new THREE.MeshStandardMaterial({
+            color: '#f2a900',
+            emissive: '#946100',
+            emissiveIntensity: 0.78,
+            metalness: 0.45,
+            roughness: 0.26,
+          });
+
+          // Reflective Floor Plane & Horizon Rails
+          const floor = new THREE.Mesh(new THREE.PlaneGeometry(48, 175), floorMat);
+          floor.rotation.x = -Math.PI / 2;
+          floor.position.set(0, -3.45, -62);
+          scene.add(floor);
+          const railGeo = new THREE.BoxGeometry(0.06, 0.03, 150);
+          [-5.4, 5.4].forEach(function (rx) {
+            const rail = new THREE.Mesh(railGeo, accentMat);
+            rail.position.set(rx, -3.42, -60);
+            scene.add(rail);
+          });
+
+          // Ambient Star Dust
+          const starCount = isSoftwareGl ? 140 : 280;
+          const starPos = new Float32Array(starCount * 3);
+          for (let i = 0; i < starCount; i += 1) {
+            starPos[i * 3] = (Math.random() - 0.5) * 34;
+            starPos[i * 3 + 1] = Math.random() * 14 - 2.6;
+            starPos[i * 3 + 2] = 14 - Math.random() * 146;
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+          const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#c4d0f0', size: 0.075, transparent: true, opacity: 0.58 }));
+          scene.add(stars);
+
+          // WORLD 01 & 02 — Void Sculpture + Fragmentation
+          const voidGroup = new THREE.Group();
+          voidGroup.position.set(0, 0.85, 0);
+          scene.add(voidGroup);
+          const coreKnot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.15, 0.34, isSoftwareGl ? 72 : 120, 18), chromeMat);
+          voidGroup.add(coreKnot);
+          const shellSphere = new THREE.Mesh(new THREE.SphereGeometry(2.1, 24, 24), glassMat);
+          voidGroup.add(shellSphere);
+          const fragments = [];
+          for (let i = 0; i < 6; i += 1) {
+            const ang = (i / 6) * Math.PI * 2;
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(2.75 + i * 0.14, 0.055, 12, 64), i % 2 === 0 ? chromeMat : obsidianMat);
+            ring.rotation.set(ang * 0.4, ang, 0);
+            voidGroup.add(ring);
+            fragments.push({
+              mesh: ring,
+              dir: new THREE.Vector3(Math.cos(ang) * 4.2, Math.sin(ang * 2) * 1.4, -5.5 - i * 1.8),
+              baseRot: ring.rotation.clone(),
+            });
+          }
+
+          // WORLD 03 — Creative Dimension (6 sculptural bays)
+          const dimSculptures = [];
+          for (let i = 0; i < 6; i += 1) {
+            const g = new THREE.Group();
+            const side = i % 2 === 0 ? -1 : 1;
+            const z = -22 - i * 4.0;
+            g.position.set(side * 4.2, 0.2, z);
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.2, 1.8), obsidianMat);
+            plinth.position.y = -2.35;
+            g.add(plinth);
+            const art = new THREE.Mesh(
+              i % 3 === 0 ? new THREE.OctahedronGeometry(0.95, 0) : i % 3 === 1 ? new THREE.TorusGeometry(0.85, 0.2, 14, 48) : new THREE.IcosahedronGeometry(0.9, 0),
+              chromeMat
+            );
+            art.position.y = 0.25;
+            g.add(art);
+            scene.add(g);
+            dimSculptures.push(art);
+          }
+
+          // WORLD 04 — Experimental Lab (assembling blocks)
+          const labGroup = new THREE.Group();
+          labGroup.position.set(0, 0.55, -49);
+          scene.add(labGroup);
+          const labCage = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.2, 4.2), new THREE.MeshBasicMaterial({ color: '#7e9df0', wireframe: true, transparent: true, opacity: 0.28 }));
+          labGroup.add(labCage);
+          const labBlocks = [];
+          for (let i = 0; i < 8; i += 1) {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), i % 2 === 0 ? chromeMat : obsidianMat);
+            const tx = (i % 2 === 0 ? -0.65 : 0.65);
+            const ty = (Math.floor(i / 2) % 2 === 0 ? -0.65 : 0.65);
+            const tz = (i < 4 ? -0.65 : 0.65);
+            const ex = new THREE.Vector3(tx * 3.4, ty * 2.8, tz * 3.2);
+            const tg = new THREE.Vector3(tx, ty, tz);
+            m.position.copy(ex);
+            labGroup.add(m);
+            labBlocks.push({ mesh: m, ex: ex, tg: tg });
+          }
+
+          // WORLD 05 — 5 Gallery Monoliths (real projects)
+          const monoliths = [];
+          PROJECTS.forEach(function (proj, i) {
+            const g = new THREE.Group();
+            const z = -61.5 - i * 6.2;
+            const side = i % 2 === 0 ? -1 : 1;
+            g.position.set(side * 2.7, 0.0, z);
+            const slab = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.9, 0.24), obsidianMat);
+            g.add(slab);
+            const plate = new THREE.Mesh(
+              new THREE.PlaneGeometry(3.45, 2.58),
+              new THREE.MeshBasicMaterial({ map: createPlateTexture(proj) })
+            );
+            plate.position.z = 0.14;
+            g.add(plate);
+            const bar = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.07, 0.28), new THREE.MeshBasicMaterial({ color: proj.accent }));
+            bar.position.y = 1.5;
+            g.add(bar);
+            scene.add(g);
+            monoliths.push(g);
+          });
+
+          // WORLD 06 — Expansion Colonnade Arches
+          const archPositions = [];
+          for (let i = 0; i < 6; i += 1) {
+            const z = -94 - i * 4.2;
+            const g = new THREE.Group();
+            g.position.set(0, -3.45, z);
+            const leftCol = new THREE.Mesh(new THREE.BoxGeometry(0.42, 9.5, 0.42), obsidianMat);
+            leftCol.position.set(-6.4, 4.75, 0);
+            const rightCol = leftCol.clone();
+            rightCol.position.x = 6.4;
+            const lintel = new THREE.Mesh(new THREE.BoxGeometry(13.2, 0.36, 0.42), chromeMat);
+            lintel.position.set(0, 9.4, 0);
+            g.add(leftCol, rightCol, lintel);
+            scene.add(g);
+            archPositions.push(g);
+          }
+
+          // WORLD 07 — Connection Finale Sculpture + Basin at Z = -120
+          const finaleGroup = new THREE.Group();
+          finaleGroup.position.set(0, 0.7, -120);
+          scene.add(finaleGroup);
+          const finaleRings = [];
+          for (let i = 0; i < 5; i += 1) {
+            const r = new THREE.Mesh(new THREE.TorusGeometry(2.0 + i * 0.38, 0.055, 14, 72), i % 2 === 0 ? chromeMat : obsidianMat);
+            r.rotation.set(i * 0.4, i * 0.6, 0);
+            finaleGroup.add(r);
+            finaleRings.push(r);
+          }
+          const finaleCore = new THREE.Mesh(new THREE.SphereGeometry(0.66, 24, 24), warmCoreMat);
+          finaleGroup.add(finaleCore);
+          const basin = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.9, 0.14, 48), obsidianMat);
+          basin.position.set(0, -3.36, -120);
+          scene.add(basin);
+
+          let smoothP = 0;
+          let elapsed = 0;
+          let lastTime = performance.now();
+
+          function getTargetScroll() {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            return Math.max(0, Math.min(1, window.scrollY / maxScroll));
+          }
+
+          function renderFrame(now) {
+            const dt = Math.min(0.06, Math.max(0.001, (now - lastTime) / 1000));
+            lastTime = now;
+            if (!paused) elapsed += dt;
+
+            const targetP = getTargetScroll();
+            const dampFactor = prefersReducedMotion ? 1 : (1 - Math.exp(-dt * 5.6));
+            smoothP += (targetP - smoothP) * dampFactor;
+            updateWorldFromProgress(smoothP);
+
+            // Continuous camera dolly through Z = +9.2 -> -111.5
+            const camZ = 9.2 - smoothP * 120.7;
+            const camX = Math.sin(smoothP * Math.PI * 5) * 0.85;
+            const camY = 1.65 + Math.cos(smoothP * Math.PI * 4) * 0.35;
+            camera.position.set(camX, camY, camZ);
+            camera.lookAt(0, 0.55, camZ - 12);
+
+            // World 01 -> 02 fragment choreography
+            const decomp = Math.max(0, Math.min(1, (smoothP - 0.06) / 0.16));
+            coreKnot.rotation.y = elapsed * 0.22;
+            coreKnot.rotation.x = elapsed * 0.14;
+            coreKnot.position.y = decomp * 2.2;
+            shellSphere.scale.setScalar(1 + decomp * 0.65);
+            fragments.forEach(function (f) {
+              f.mesh.position.set(f.dir.x * decomp, f.dir.y * decomp, f.dir.z * decomp);
+              f.mesh.rotation.set(f.baseRot.x + elapsed * 0.18 * (decomp + 0.2), f.baseRot.y + elapsed * 0.12, f.baseRot.z);
+            });
+
+            // World 03 sculptures
+            dimSculptures.forEach(function (art, i) {
+              art.rotation.y = elapsed * (0.28 + i * 0.04);
+              art.position.y = 0.25 + Math.sin(elapsed + i) * 0.14;
+            });
+
+            // World 04 lab assembly
+            const asm = Math.max(0, Math.min(1, (smoothP - 0.38) / 0.14));
+            labGroup.rotation.y = elapsed * 0.15 + asm * 0.5;
+            labCage.rotation.y = -elapsed * 0.09;
+            labBlocks.forEach(function (b) {
+              b.mesh.position.lerpVectors(b.ex, b.tg, asm);
+            });
+
+            // World 05 gallery gentle highlight
+            monoliths.forEach(function (m, i) {
+              const targetY = i === activeProject && activeWorld === 4 ? 0.2 : 0.0;
+              m.position.y += (targetY - m.position.y) * 0.1;
+            });
+
+            // World 06 expansion arches rise
+            const rise = Math.max(0, Math.min(1, (smoothP - 0.72) / 0.14));
+            archPositions.forEach(function (g, i) {
+              g.position.y = -3.45 - (1 - rise) * 2.0 * (1 - i * 0.08);
+            });
+
+            // World 07 finale
+            finaleRings.forEach(function (r, i) {
+              r.rotation.x = i * 0.4 + elapsed * (0.12 + i * 0.04);
+              r.rotation.y = i * 0.6 - elapsed * 0.16;
+            });
+
+            renderer.render(scene, camera);
+          }
+
+          function afterDraw(cb) {
+            if (!isSoftwareGl || !gl || typeof gl.fenceSync !== 'function') {
+              rafId = requestAnimationFrame(cb);
+              return;
+            }
+            const start = performance.now();
+            const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            gl.flush();
+            function poll() {
+              if (disposed) return;
+              const status = gl.clientWaitSync(sync, 0, 0);
+              if (status === gl.ALREADY_SIGNALED || status === gl.CONDITION_SATISFIED || performance.now() - start > 80) {
+                gl.deleteSync(sync);
+                rafId = requestAnimationFrame(cb);
+              } else {
+                setTimeout(poll, 16);
+              }
+            }
+            poll();
+          }
+
+          function tick(now) {
+            if (disposed) return;
+            renderFrame(now);
+            if (!paused) afterDraw(tick);
+          }
+
+          window.scheduleLoop = function () {
+            if (!disposed) rafId = requestAnimationFrame(tick);
+          };
+
+          window.addEventListener('resize', function () {
+            if (!renderer || !camera) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderFrame(performance.now());
+          });
+
+          window.addEventListener('scroll', function () {
+            if (paused) renderFrame(performance.now());
+          }, { passive: true });
+
+          renderFrame(performance.now());
+          if (!paused) afterDraw(tick);
+        }
+
+        function scheduleLoop() {
+          if (typeof window.scheduleLoop === 'function') window.scheduleLoop();
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!renderer || disposed) {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            updateWorldFromProgress(Math.max(0, Math.min(1, window.scrollY / maxScroll)));
+          }
+        }, { passive: true });
+
+        initWebGL();
+      })();
+    </script>
+  </body>
+</html>
