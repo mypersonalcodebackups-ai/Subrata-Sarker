@@ -1,0 +1,109 @@
+/* ============================================================
+   mobile-fix.css — Subrata Sarker portfolio
+   Mobile horizontal-overflow patch (sides/buttons cut off)
+
+   HOW TO USE (GitHub repo te):
+   1. Ei file ta repo-r root e upload koro (index.html er pashe).
+   2. index.html khule, main CSS link er PORE ei line ta boshao:
+      <link rel="stylesheet" href="./mobile-fix.css" />
+      (main CSS = assets/index-....css wala line tar thik pore)
+   3. Commit koro. GitHub Pages update hote 1-2 minute lagte pare.
+   4. Mobile e hard refresh / cache clear kore check koro.
+
+   NOTE: Eta ekta safety-net patch. Asol fix original source
+   project e korte hobe (nowrap row gulo te flex-wrap /
+   overflow-x-auto), na hole next build/deploy e patch hariye
+   jete pare jodi index.html overwrite hoy.
+   ============================================================ */
+
+/* Page jeno kokhonoi screen er cheye chowra na hoy */
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+canvas {
+  display: block;
+}
+
+@media (max-width: 639px) {
+  /* Root font 17.5px thakay sob rem boro hoye jacchilo */
+  :root {
+    font-size: 16px !important;
+  }
+
+  /* Boro heading gulo mobile e screen er baire jacchilo */
+  h1 {
+    font-size: clamp(2.35rem, 11.5vw, 3.2rem) !important;
+    line-height: 1.05 !important;
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 7.5vw, 2.2rem) !important;
+    line-height: 1.15 !important;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Je row gulo wrap hoto na (filter chips, CTA, control bar),
+     segulo ekhon porer line e neme ashbe — kata porbe na */
+  .flex-nowrap {
+    flex-wrap: wrap !important;
+    max-width: 100%;
+  }
+
+  .whitespace-nowrap {
+    white-space: normal !important;
+  }
+
+  button,
+  a {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Lomba email / unbreakable lekha jeno baire na jay */
+  a[href^="mailto:"] {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  /* Fixed bottom bar (3D mode) jeno screen er moddhe thake */
+  .fixed {
+    max-width: calc(100vw - 16px) !important;
+  }
+
+  /* iOS e input e tap korle auto-zoom bondho korte */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Mobile e fixed background janky/broken hoy */
+  body::before,
+  body::after {
+    background-attachment: scroll !important;
+  }
+}
